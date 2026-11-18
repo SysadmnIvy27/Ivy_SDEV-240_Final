@@ -32,22 +32,20 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Slots));
             this.MainMenuButton = new System.Windows.Forms.Button();
             this.MoneyLabel = new System.Windows.Forms.Label();
-            this.MoneySlider = new System.Windows.Forms.TrackBar();
+            this.SlotUISliderDownDown = new System.Windows.Forms.TrackBar();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.ListOfIcons = new System.Windows.Forms.ImageList(this.components);
             this.Background = new System.Windows.Forms.PictureBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            this.SlotUISliderDownDown = new System.Windows.Forms.TrackBar();
             this.Lever = new System.Windows.Forms.PictureBox();
             this.LeverAnimation = new System.Windows.Forms.ImageList(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.MoneySlider)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.SlotUISliderDownDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Background)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SlotUISliderDownDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Lever)).BeginInit();
             this.SuspendLayout();
             // 
@@ -75,17 +73,17 @@
             this.MoneyLabel.Text = "Chips - $";
             this.MoneyLabel.Click += new System.EventHandler(this.label1_Click);
             // 
-            // MoneySlider
+            // SlotUISliderDownDown
             // 
-            this.MoneySlider.BackColor = System.Drawing.SystemColors.Control;
-            this.MoneySlider.Location = new System.Drawing.Point(140, 323);
-            this.MoneySlider.Maximum = 200;
-            this.MoneySlider.Minimum = 5;
-            this.MoneySlider.Name = "MoneySlider";
-            this.MoneySlider.Size = new System.Drawing.Size(104, 45);
-            this.MoneySlider.TabIndex = 3;
-            this.MoneySlider.Value = 5;
-            this.MoneySlider.Scroll += new System.EventHandler(this.trackBar1_Scroll);
+            this.SlotUISliderDownDown.BackColor = System.Drawing.SystemColors.Control;
+            this.SlotUISliderDownDown.Location = new System.Drawing.Point(143, 289);
+            this.SlotUISliderDownDown.Maximum = 200;
+            this.SlotUISliderDownDown.Minimum = 5;
+            this.SlotUISliderDownDown.Name = "SlotUISliderDownDown";
+            this.SlotUISliderDownDown.Size = new System.Drawing.Size(104, 45);
+            this.SlotUISliderDownDown.TabIndex = 3;
+            this.SlotUISliderDownDown.Value = 5;
+            this.SlotUISliderDownDown.Scroll += new System.EventHandler(this.trackBar1_Scroll);
             // 
             // pictureBox1
             // 
@@ -149,22 +147,10 @@
             // 
             this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
             // 
-            // SlotUISliderDownDown
-            // 
-            this.SlotUISliderDownDown.BackColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.SlotUISliderDownDown.Location = new System.Drawing.Point(383, 109);
-            this.SlotUISliderDownDown.Maximum = 2;
-            this.SlotUISliderDownDown.Name = "SlotUISliderDownDown";
-            this.SlotUISliderDownDown.Orientation = System.Windows.Forms.Orientation.Vertical;
-            this.SlotUISliderDownDown.Size = new System.Drawing.Size(45, 180);
-            this.SlotUISliderDownDown.TabIndex = 8;
-            this.SlotUISliderDownDown.TickStyle = System.Windows.Forms.TickStyle.Both;
-            this.SlotUISliderDownDown.Scroll += new System.EventHandler(this.SlotUISliderDownTypeType_Scroll);
-            // 
             // Lever
             // 
             this.Lever.Image = global::Ivy_C__SDEV_Final.Properties.Resources.lever3;
-            this.Lever.Location = new System.Drawing.Point(361, 109);
+            this.Lever.Location = new System.Drawing.Point(358, 102);
             this.Lever.Name = "Lever";
             this.Lever.Size = new System.Drawing.Size(100, 180);
             this.Lever.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -187,23 +173,21 @@
             this.BackColor = System.Drawing.SystemColors.ControlDark;
             this.ClientSize = new System.Drawing.Size(1264, 681);
             this.Controls.Add(this.Lever);
-            this.Controls.Add(this.SlotUISliderDownDown);
             this.Controls.Add(this.pictureBox3);
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.MoneySlider);
+            this.Controls.Add(this.SlotUISliderDownDown);
             this.Controls.Add(this.MoneyLabel);
             this.Controls.Add(this.MainMenuButton);
             this.Controls.Add(this.Background);
             this.Name = "Slots";
             this.Text = "SLOTS";
             this.Load += new System.EventHandler(this.Form1_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.MoneySlider)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.SlotUISliderDownDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Background)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SlotUISliderDownDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Lever)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -215,7 +199,6 @@
 
         private System.Windows.Forms.Button MainMenuButton;
         private System.Windows.Forms.Label MoneyLabel;
-        private System.Windows.Forms.TrackBar MoneySlider;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox3;
