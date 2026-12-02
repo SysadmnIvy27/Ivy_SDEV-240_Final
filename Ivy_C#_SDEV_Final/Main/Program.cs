@@ -9,6 +9,7 @@ using page_classes;
 using System.Reflection;
 using System.Diagnostics;
 using Ivy_C__SDEV_Final.Forms;
+using Ivy_C__SDEV_Final.Classes;
 
 namespace Ivy_C__SDEV_Final
 {
@@ -26,6 +27,11 @@ namespace Ivy_C__SDEV_Final
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            if (DatabaseActions.Get_User_Data("Augustus") == "OK")
+            {
+                username = DatabaseActions.data["user"] as string;
+                chips = Convert.ToInt32(DatabaseActions.data["chips"]);
+            }
             Application.Run(new frmMainMenu());
         }
     }
