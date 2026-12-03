@@ -21,17 +21,11 @@ namespace Ivy_C__SDEV_Final.Forms
         private void btnExit_Click(object sender, EventArgs e)
         {
             DialogResult dialogResult = MessageBox.Show("Are you sure you want to exit?", "Exit application?",MessageBoxButtons.YesNo);
-            try
+            if(dialogResult == DialogResult.Yes)
             {
-                if(dialogResult == DialogResult.Yes)
-                {
-                    Environment.Exit(0);
-                }
+                Application.Exit();
             }
-            catch
-            {
 
-            }
         }
 
         private void frmMainMenu_Load(object sender, EventArgs e)
