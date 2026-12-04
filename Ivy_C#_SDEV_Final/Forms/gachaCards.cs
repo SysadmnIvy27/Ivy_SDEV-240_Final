@@ -14,8 +14,8 @@ namespace Ivy_C__SDEV_Final.Forms
     public partial class gachaCards : Form
     {
         string jsonCardsPath = "JsonFilePathHere"; // May not need this. May hard bake the cards into program and just use json for individual user data. 
-        private int userChips = 10000; // Example value, replace with actual user chips value later on
-        private string userName_standin = "Mr. Guy";
+        public int userChips = 10000; // Example value, replace with actual user chips value later on
+        public string userName_standin = "Mr. Guy";
         public int UserChips
 
         {
@@ -138,9 +138,7 @@ namespace Ivy_C__SDEV_Final.Forms
 
         };
 
-        /*Need method to randomly select a card based on weight,
-        applying the earned value to the user's chips and displaying 
-        the cards pulled (5 cards per pack?)*/
+        
         
         public void OpenPack(int packSize) // Need to go back and adjust this method 
         {
@@ -157,7 +155,7 @@ namespace Ivy_C__SDEV_Final.Forms
                     if (randomValue < cumulativeWeight)
                     {
                         pulledCards.Add(card);
-                        UserChips += card.cardValue; // Add the value of the pulled card to the user's chips
+                        UserChips += card.cardValue;
                         break;
                     }
                 }
@@ -167,6 +165,36 @@ namespace Ivy_C__SDEV_Final.Forms
             foreach (var card in pulledCards)
             {
                 message += $"Card ID: {card.cardID}, Value: {card.cardValue}\n";
+                using(Image img = Image.FromFile(card.cardTexturePath))
+                using (Form popupForm = new Form())
+                {
+                    popupForm.StartPosition = FormStartPosition.CenterParent;
+                    popupForm.ClientSize = new Size(298, 494);
+                    popupForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                    popupForm.MaximizeBox = false;
+                    popupForm.MinimizeBox = false;
+                    popupForm.ControlBox = false;
+
+                    Button btnNext = new Button
+                    {
+                        Text = "Next",
+                        Dock = DockStyle.Bottom,
+                        Height = 30
+                    };
+
+                    btnNext.Click += (s, e) => popupForm.Close();
+
+                    PictureBox pb = new PictureBox
+                    {
+                        Dock = DockStyle.Fill,
+                        Image = img,
+                        SizeMode = PictureBoxSizeMode.Zoom
+                    };
+                    popupForm.Controls.Add(btnNext);
+                    popupForm.Controls.Add(pb);
+                    popupForm.AcceptButton = btnNext;
+                    popupForm.ShowDialog(this);
+                }
             }
             MessageBox.Show(message);
         }
