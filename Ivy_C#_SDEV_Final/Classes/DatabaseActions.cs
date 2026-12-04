@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace Ivy_C__SDEV_Final.Classes
 {   
-    internal class DatabaseActions
+    partial class DatabaseActions : object
     {
         private static string DB_pass = Environment.GetEnvironmentVariable("DB_Pass") ?? throw new Exception("No Environment Variable defined for 'DB_Pass', please define using the database password.");
-        public static Dictionary<string, object> data = new Dictionary<string, object>();
-        public static MySqlConnectionStringBuilder builder = new MySqlConnectionStringBuilder
+        public Dictionary<string, object> data = new Dictionary<string, object>();
+        private static MySqlConnectionStringBuilder builder = new MySqlConnectionStringBuilder
         {
             Server = "amapes.port0.org",
             UserID = "Dev",
@@ -20,13 +20,19 @@ namespace Ivy_C__SDEV_Final.Classes
             Password = DB_pass,
             Database = "SDEV_240_Project"
         };
+        private static MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
 
-        public static string Get_User_Data(string name)
+        public DatabaseActions()
+        {
+            
+        }
+
+        public string Get_User_Data(string name)
         {
             // open connection
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(builder.ConnectionString))
+                using (connection)
                 {
                     connection.Open();
 

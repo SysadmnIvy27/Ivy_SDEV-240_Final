@@ -27,6 +27,14 @@ namespace Ivy_C__SDEV_Final
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            /*
+            var DBA = new DatabaseActions();
+            if (DBA.Get_User_Data("Augustus") == "OK")
+            {
+                username = Convert.ToString(DBA.data["user"]);
+                chips = Convert.ToInt32(DBA.data["chips"]);
+            }
+            */
             Application.Run(new frmMainMenu());
         }
     }
