@@ -66,7 +66,7 @@
             this.MoneyLabel.AutoSize = true;
             this.MoneyLabel.BackColor = System.Drawing.SystemColors.Control;
             this.MoneyLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.MoneyLabel.Location = new System.Drawing.Point(329, 18);
+            this.MoneyLabel.Location = new System.Drawing.Point(1202, 9);
             this.MoneyLabel.Name = "MoneyLabel";
             this.MoneyLabel.Size = new System.Drawing.Size(50, 15);
             this.MoneyLabel.TabIndex = 1;
@@ -76,11 +76,11 @@
             // SlotUISliderDownDown
             // 
             this.SlotUISliderDownDown.BackColor = System.Drawing.SystemColors.Control;
-            this.SlotUISliderDownDown.Location = new System.Drawing.Point(143, 289);
+            this.SlotUISliderDownDown.Location = new System.Drawing.Point(402, 396);
             this.SlotUISliderDownDown.Maximum = 200;
             this.SlotUISliderDownDown.Minimum = 5;
             this.SlotUISliderDownDown.Name = "SlotUISliderDownDown";
-            this.SlotUISliderDownDown.Size = new System.Drawing.Size(104, 45);
+            this.SlotUISliderDownDown.Size = new System.Drawing.Size(333, 45);
             this.SlotUISliderDownDown.TabIndex = 3;
             this.SlotUISliderDownDown.Value = 5;
             this.SlotUISliderDownDown.Scroll += new System.EventHandler(this.trackBar1_Scroll);
@@ -88,7 +88,7 @@
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.pictureBox1.Location = new System.Drawing.Point(60, 149);
+            this.pictureBox1.Location = new System.Drawing.Point(431, 204);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(75, 75);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -99,7 +99,7 @@
             // pictureBox2
             // 
             this.pictureBox2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.pictureBox2.Location = new System.Drawing.Point(154, 149);
+            this.pictureBox2.Location = new System.Drawing.Point(530, 204);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(75, 75);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -110,7 +110,7 @@
             // pictureBox3
             // 
             this.pictureBox3.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.pictureBox3.Location = new System.Drawing.Point(249, 149);
+            this.pictureBox3.Location = new System.Drawing.Point(624, 204);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(75, 75);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -122,20 +122,20 @@
             // 
             this.ListOfIcons.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("ListOfIcons.ImageStream")));
             this.ListOfIcons.TransparentColor = System.Drawing.Color.Transparent;
-            this.ListOfIcons.Images.SetKeyName(0, "Bell.png");
-            this.ListOfIcons.Images.SetKeyName(1, "Plum.png");
-            this.ListOfIcons.Images.SetKeyName(2, "Cherry.png");
+            this.ListOfIcons.Images.SetKeyName(0, "diamond.png");
+            this.ListOfIcons.Images.SetKeyName(1, "lemon.png");
+            this.ListOfIcons.Images.SetKeyName(2, "horshoe.png");
             this.ListOfIcons.Images.SetKeyName(3, "seven.png");
             this.ListOfIcons.Images.SetKeyName(4, "bar.png");
             this.ListOfIcons.Images.SetKeyName(5, "luck.png");
-            this.ListOfIcons.Images.SetKeyName(6, "diamond.png");
-            this.ListOfIcons.Images.SetKeyName(7, "lemon.png");
-            this.ListOfIcons.Images.SetKeyName(8, "horshoe.png");
+            this.ListOfIcons.Images.SetKeyName(6, "Bell.png");
+            this.ListOfIcons.Images.SetKeyName(7, "Plum.png");
+            this.ListOfIcons.Images.SetKeyName(8, "Cherry.png");
             // 
             // Background
             // 
             this.Background.Image = ((System.Drawing.Image)(resources.GetObject("Background.Image")));
-            this.Background.Location = new System.Drawing.Point(-106, 34);
+            this.Background.Location = new System.Drawing.Point(269, 87);
             this.Background.Name = "Background";
             this.Background.Size = new System.Drawing.Size(595, 334);
             this.Background.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
@@ -150,9 +150,9 @@
             // Lever
             // 
             this.Lever.Image = global::Ivy_C__SDEV_Final.Properties.Resources.lever3;
-            this.Lever.Location = new System.Drawing.Point(358, 102);
+            this.Lever.Location = new System.Drawing.Point(734, 161);
             this.Lever.Name = "Lever";
-            this.Lever.Size = new System.Drawing.Size(100, 180);
+            this.Lever.Size = new System.Drawing.Size(143, 232);
             this.Lever.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.Lever.TabIndex = 9;
             this.Lever.TabStop = false;
