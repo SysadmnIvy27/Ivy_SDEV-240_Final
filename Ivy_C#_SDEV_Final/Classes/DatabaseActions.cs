@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace Ivy_C__SDEV_Final.Classes
 {   
@@ -20,15 +22,19 @@ namespace Ivy_C__SDEV_Final.Classes
             Password = DB_pass,
             Database = "SDEV_240_Project"
         };
-        private static MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
 
         public DatabaseActions()
         {
             
         }
 
+        public string Create_User()
+        {
+            return "OK";
+        } 
         public string Get_User_Data(string name)
         {
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
             // open connection
             try
             {
@@ -50,10 +56,15 @@ namespace Ivy_C__SDEV_Final.Classes
                         string username = reader.GetString("Username");
                         string password = reader.GetString("User_Password");
                         int chip_count = reader.GetInt32("Chip_Count");
+                        int milestone_number = reader.GetInt32("Milestone_number");
+                        int milestone_value = reader.GetInt32("Milestone_value");
+
                         Debug.WriteLine("User: " + username + " Password: " + password);
                         data.Add("user", name);
                         data.Add("password", password);
                         data.Add("chips", chip_count);
+                        data.Add("m_num", milestone_number);
+                        data.Add("m_val", milestone_value);
                         data_accessed = true;
                         return "OK";
                     }
@@ -64,6 +75,64 @@ namespace Ivy_C__SDEV_Final.Classes
                     }
                 }
                 return "UNEXPECTED_ERROR";
+            }
+            catch (MySqlException ex)
+            {
+                Debug.WriteLine("An error occured.");
+                Debug.WriteLine(Convert.ToString(ex));
+                return "ERROR";
+            }
+        }
+
+        public string Set_User_Chips(int chips)
+        {
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
+            try
+            {
+                using (connection)
+                {
+                    connection.Open();
+
+                    Debug.WriteLine("Connection Successful");
+
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"UPDATE Users SET Chip_Count = @v WHERE Username = @u;";
+                    command.Parameters.AddWithValue("@v", chips);
+                    command.Parameters.AddWithValue("@u", Program.username);
+
+                    command.ExecuteNonQuery();
+
+                    return "OK";
+                }
+            }
+            catch (MySqlException ex)
+            {
+                Debug.WriteLine("An error occured.");
+                Debug.WriteLine(Convert.ToString(ex));
+                return "ERROR";
+            }
+        }
+        public string Set_User_Milestone_Value(int chips)
+        {
+            int chips_rounded = Convert.ToInt32(((Math.Round((chips * 1.7) / 10)) - (Math.Round((chips * 1.7) / 10)) % 5) * 10);
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
+            try
+            {
+                using (connection)
+                {
+                    connection.Open();
+
+                    Debug.WriteLine("Connection Successful");
+
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"UPDATE Users SET Milestone_Number = Milestone_Number + 1, Milestone_Value = @v WHERE Username = @u;";
+                    command.Parameters.AddWithValue("@v", chips_rounded);
+                    command.Parameters.AddWithValue("@u", Program.username);
+
+                    command.ExecuteNonQuery();
+
+                    return "OK";
+                }
             }
             catch (MySqlException ex)
             {
