@@ -116,8 +116,11 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnViewBinder_Click(object sender, EventArgs e)
         {
-            gachaCardsBinder binderForm = new gachaCardsBinder();
+            gachaCardsBinder binderForm = new gachaCardsBinder(); // FIX THIS!!
             binderForm.Owner = this; // Sets the owner of the binder form to the current gachaCards form
+            string userName_standin = lblUserName.Text;
+            int userChips = UserChips;
+            binderForm = new gachaCardsBinder(userName_standin, userChips);
             binderForm.Show();
             this.Hide();
         }
