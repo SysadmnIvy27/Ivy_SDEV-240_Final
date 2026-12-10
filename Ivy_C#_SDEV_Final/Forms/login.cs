@@ -1,5 +1,6 @@
 ﻿using Ivy_C__SDEV_Final.Classes;
 using Ivy_C__SDEV_Final.Forms;
+using Microsoft.SqlServer.Server;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -42,6 +43,14 @@ namespace Ivy_C__SDEV_Final
                 Program.milestone_value = 0;
                 Program.online = false;
             }
+
+            if (Program.online == true)
+            {
+                DatabaseActions DBA = new DatabaseActions();
+                DBA.Get_User_Chips(Program.username);
+                Debug.WriteLine("User chips: " + Convert.ToString(DBA.data["chips"]));
+            }
+
             MenuForm.Show();
             MenuForm.Login();
         }

@@ -81,6 +81,7 @@
             this.Controls.Add(this.txtUsername);
             this.Controls.Add(this.lblLogin);
             this.Name = "formLogin";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.formLogin_FormClosed);
             this.ResumeLayout(false);

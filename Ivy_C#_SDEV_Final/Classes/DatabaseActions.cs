@@ -109,6 +109,49 @@ namespace Ivy_C__SDEV_Final.Classes
             }
         }
 
+        public string Get_User_Chips(string user)
+        {
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
+            // open connection
+            try
+            {
+                using (connection)
+                {
+                    connection.Open();
+
+                    Debug.WriteLine("Connection Successful");
+
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"SELECT Chip_Count FROM Users WHERE Username = @user;";
+                    command.Parameters.AddWithValue("@user", user);
+
+                    var reader = command.ExecuteReader();
+
+                    var data_accessed = false;
+                    while (reader.Read())
+                    {
+                        int chip_count = reader.GetInt32("Chip_Count");
+
+                        data.Add("chips", chip_count);
+                        data_accessed = true;
+                        return "OK";
+                    }
+                    if (!data_accessed)
+                    {
+                        Debug.WriteLine("User does not exist in database.");
+                        return "NONEXISTENT_USER";
+                    }
+                }
+                return "UNEXPECTED_ERROR";
+            }
+            catch (MySqlException ex)
+            {
+                Debug.WriteLine("An error occured.");
+                Debug.WriteLine(Convert.ToString(ex));
+                return "ERROR";
+            }
+        }
+
         public string Set_User_Chips(int chips)
         {
             MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
