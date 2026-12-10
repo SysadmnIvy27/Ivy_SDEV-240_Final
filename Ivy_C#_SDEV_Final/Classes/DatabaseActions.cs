@@ -28,9 +28,34 @@ namespace Ivy_C__SDEV_Final.Classes
             
         }
 
-        public string Create_User()
+        public string Create_User(string name, string password = "Password")
         {
-            return "OK";
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
+            try
+            {
+                using (connection)
+                {
+                    connection.Open();
+
+                    Debug.WriteLine("Connection Successful");
+
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"INSERT INTO Users (Username, User_Password, Chip_Count) VALUES (@u, @p, @c);";
+                    command.Parameters.AddWithValue("@u", name);
+                    command.Parameters.AddWithValue("@p", password);
+                    command.Parameters.AddWithValue("@c", 500);
+
+                    command.ExecuteNonQuery();
+
+                    return "OK";
+                }
+            }
+            catch (MySqlException ex)
+            {
+                Debug.WriteLine("An error occured.");
+                Debug.WriteLine(Convert.ToString(ex));
+                return "ERROR";
+            }
         } 
         public string Get_User_Data(string name)
         {
