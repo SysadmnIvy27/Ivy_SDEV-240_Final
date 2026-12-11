@@ -177,8 +177,14 @@ namespace Ivy_C__SDEV_Final.Forms
                     {
                         if (pocket.Key == betNumbers[i].Item1)
                         {
-                            Chips = Chips + betNumbers[i].Item2;
-                            Debug.WriteLine("Hi");
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "1" || pocket.Key == "3" || pocket.Key == "5" || pocket.Key == "7" || pocket.Key == "9" || pocket.Key == "11" ||
+                            pocket.Key == "13" || pocket.Key == "15" || pocket.Key == "17" || pocket.Key == "19" || pocket.Key == "21" || pocket.Key == "23"
+                            || pocket.Key == "25" || pocket.Key == "27" || pocket.Key == "29" || pocket.Key == "31" || pocket.Key == "33" || pocket.Key == "35") 
+                            && betNumbers[i].Item1 == "Odd")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
                         }
                     }
                     Debug.WriteLine(pocket.Key);
@@ -187,6 +193,8 @@ namespace Ivy_C__SDEV_Final.Forms
                     break;
                 }
             }
+            betNumbers.Clear();
+
         }
         public void Button_click(object sender, EventArgs e)
         { 
