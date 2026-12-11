@@ -51,10 +51,14 @@ namespace Ivy_C__SDEV_Final.Forms
 
         // CONSTRUCTOR
 
+        public Form MenuForm = null;
 
-        public Slots()
+
+        public Slots(Form form)
         {
             InitializeComponent();
+
+            MenuForm = form;
 
             chips = Program.chips;
 
@@ -771,6 +775,11 @@ namespace Ivy_C__SDEV_Final.Forms
 
         }
 
+        private void Slots_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            MenuForm?.Show();
+        }
+
         private void backgroundWorker1_DoWork(
             object sender,
             System.ComponentModel.DoWorkEventArgs e)
@@ -803,21 +812,6 @@ namespace Ivy_C__SDEV_Final.Forms
             // Skip when the whole app is exiting.
             if (e.CloseReason != CloseReason.UserClosing)
                 return;
-
-            foreach (Form form in Application.OpenForms)
-            {
-                if (
-                    form != this &&
-                    form.GetType().Name.Equals(
-                        "MainMenu",
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    form.Show();
-                    return;
-                }
-            }
-
-            MessageBox.Show("Main Menu form was not found.");
         }
     }
 }

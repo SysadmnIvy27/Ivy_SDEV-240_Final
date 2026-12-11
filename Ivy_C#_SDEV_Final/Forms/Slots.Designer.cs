@@ -214,6 +214,7 @@
             this.Controls.Add(this.Background);
             this.Name = "Slots";
             this.Text = "SLOTS";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Slots_FormClosed);
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.SlotUISliderDownDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
