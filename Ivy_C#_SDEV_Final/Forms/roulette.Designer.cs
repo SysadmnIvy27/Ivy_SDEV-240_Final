@@ -102,8 +102,9 @@
             this.lblChipsNumber.AutoSize = true;
             this.lblChipsNumber.Location = new System.Drawing.Point(1216, 9);
             this.lblChipsNumber.Name = "lblChipsNumber";
-            this.lblChipsNumber.Size = new System.Drawing.Size(0, 13);
+            this.lblChipsNumber.Size = new System.Drawing.Size(19, 13);
             this.lblChipsNumber.TabIndex = 1;
+            this.lblChipsNumber.Text = "50";
             // 
             // lblBetAmountDNU
             // 
@@ -171,6 +172,7 @@
             this.btn1.TabIndex = 8;
             this.btn1.Text = "1";
             this.btn1.UseVisualStyleBackColor = false;
+            //this.btn1.Click += new System.EventHandler(this.btn1_Click);
             // 
             // btn2
             // 
