@@ -61,6 +61,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classes\Card.cs" />
     <Compile Include="Classes\GenerateCards.cs" />
     <Compile Include="Forms\gachaCards.cs">
       <SubType>Form</SubType>
@@ -68,6 +69,7 @@
     <Compile Include="Forms\gachaCards.Designer.cs">
       <DependentUpon>gachaCards.cs</DependentUpon>
     </Compile>
+    <Compile Include="Classes\HandEvaluator.cs" />
     <Compile Include="Forms\Slots.cs">
       <SubType>Form</SubType>
     </Compile>
