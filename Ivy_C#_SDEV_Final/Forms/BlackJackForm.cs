@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Ivy_C__SDEV_Final.Classes;
@@ -18,72 +19,95 @@ namespace Ivy_C__SDEV_Final.Forms
         public Form MenuForm = null;
         public int playerScore = 0;
         public int dealerScore = 0;
-        public bool Ace = true;
-        public int aces = 0;
-        public bool gameOver = false;
+        public bool gameOver = true;
+        public int currBet = 0;
+        public int chipsAmt = Program.chips;
+        
+        public string user = Program.username;
 
-        public BlackJackForm(/*Form form*/)
+        public BlackJackForm(Form form)
         {
             InitializeComponent();
-            //MenuForm = form;
+            MenuForm = form;
+            lblChips.Text = Convert.ToString(chipsAmt);
         }
-        private void Button1_Click(object sender, EventArgs e) => CardGen.ResetDeck(); //Back Button
+        private void Button1_Click(object sender, EventArgs e) => this.Close(); //Back Button
 
 
 
         private void BlackJackForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //MenuForm.Show();
+            MenuForm.Show();
         }
 
         private void btnStart_Click(object sender, EventArgs e)
         {
-            playerScore = 0;
-            dealerScore = 0;
-            CardGen.ResetDeck();
-            Tuple <int, string> currCard = CardGen.GenerateCard();
-            playerScore += fixCard(currCard);
-            lblPlayer.Text = currCard.Item2;
-            currCard = CardGen.GenerateCard();
-            playerScore += fixCard(currCard);
-            lblPlayer.Text += $", {currCard.Item2}";
-            currCard = CardGen.GenerateCard();
-            dealerScore += fixCard(currCard);
-            lblDealer.Text = $"?, {currCard.Item2}";
-            gameOver = false;
+            if (txtBet.Value > chipsAmt)
+            {
+                MessageBox.Show("Invalid bet amount.\nPlease choose an amount less than or equal to your chips.");
+            }
+            else
+            {
+                gameOver = false;
+                currBet = (int)txtBet.Value;
+                chipsAmt -= currBet;
+                lblChips.Text = Convert.ToString(chipsAmt);
+                playerScore = 0;
+                dealerScore = 0;
+                CardGen.ResetDeck();
+                Tuple<int, string> currCard = CardGen.GenerateCard();
+                playerScore += fixCard(currCard);
+                lblPlayer.Text = currCard.Item2;
+                currCard = CardGen.GenerateCard();
+                playerScore += fixCard(currCard);
+                lblPlayer.Text += $", {currCard.Item2}";
+                currCard = CardGen.GenerateCard();
+                dealerScore += fixCard(currCard);
+                lblDealer.Text = $"?, {currCard.Item2}";
+                gameOver = false;
+            }
         }
         private void end_game()
         {
             if (playerScore <= 21)
             {
-                int win = (int)txtBet.Value * 2;
+                int win = (int)currBet * 2;
                 if (playerScore > dealerScore)
                 {
                     if (playerScore == 21)
                     {
-                        win = (int)txtBet.Value * 3;
+                        win = (int)currBet * 3;
                     }
                     lblWinnings.Text = $"You won {win} chip(s)!";
+                    chipsAmt += win;
+                    lblChips.Text = Convert.ToString(chipsAmt);
+                    this.lblChips.Left = (1280 - (lblChips.Width + 25));
                 }
                 else if (playerScore == dealerScore)
                 {
                     lblWinnings.Text = "Tie! Bet amount returned.";
+                    chipsAmt += currBet;
+                    lblChips.Text = Convert.ToString(chipsAmt);
+                    this.lblChips.Left = (1280 - (lblChips.Width + 25));
                 }
                 else 
                 {
                     if (dealerScore <= 21)
                     {
-                        lblWinnings.Text = $"You lost {txtBet.Value} chip(s)!";
+                        lblWinnings.Text = $"You lost {currBet} chip(s)!";
                     }
                     else
                     {
                         lblWinnings.Text = $"You won {win} chip(s)!";
+                        chipsAmt += win;
+                        lblChips.Text = Convert.ToString(chipsAmt);
+                        this.lblChips.Left = (1280 - (lblChips.Width + 25));
                     }
                 }
             }
             else
             {
-                lblWinnings.Text = $"You lost {txtBet.Value} chip(s)!";
+                lblWinnings.Text = $"You lost {currBet} chip(s)!";
             }
             gameOver = true;
         }
@@ -119,14 +143,10 @@ namespace Ivy_C__SDEV_Final.Forms
                 if (playerScore >= 21)
                 {
                     string check = lblPlayer.Text;
-                    if (check.Contains("A") && Ace)
+                    if (check.Contains("A"))
                     {
                         playerScore -= 10;
-                        aces -= 1;
-                        if (aces == 0)
-                        {
-                            Ace = false;
-                        }
+                        lblPlayer.Text = lblPlayer.Text.Replace("A", "a");
                     }
                     else
                     {
@@ -141,7 +161,6 @@ namespace Ivy_C__SDEV_Final.Forms
             {
                 if (card.Item1 == 14)
                 {
-                    aces += 1;
                     return 11;
                 }
                 else
@@ -152,6 +171,16 @@ namespace Ivy_C__SDEV_Final.Forms
             else
             {
                 return card.Item1;
+            }
+        }
+
+        private void btnDouble_Click(object sender, EventArgs e)
+        {
+            if (!gameOver)
+            {
+                currBet += currBet;
+                btnHit_Click(sender, e);
+                stand();
             }
         }
     }

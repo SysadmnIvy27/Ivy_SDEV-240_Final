@@ -43,8 +43,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnBlackjack_Click(object sender, EventArgs e)
         {
-            BlackJackForm Blackjack = new BlackJackForm(/*this*/);
-            //this.Hide();
+            BlackJackForm Blackjack = new BlackJackForm(this);
+            this.Hide();
             Blackjack.Show();
         }
 

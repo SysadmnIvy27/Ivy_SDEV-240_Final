@@ -128,6 +128,7 @@
             this.btnDouble.TabIndex = 7;
             this.btnDouble.Text = "Double";
             this.btnDouble.UseVisualStyleBackColor = true;
+            this.btnDouble.Click += new System.EventHandler(this.btnDouble_Click);
             // 
             // btnSplit
             // 
