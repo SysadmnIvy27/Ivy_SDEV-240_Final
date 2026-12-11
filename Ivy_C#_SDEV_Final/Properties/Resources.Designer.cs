@@ -63,9 +63,39 @@ namespace Ivy_C__SDEV_Final.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap BackArrow {
+            get {
+                object obj = ResourceManager.GetObject("BackArrow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap BinderPlaceholder {
             get {
                 object obj = ResourceManager.GetObject("BinderPlaceholder", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap dealer {
+            get {
+                object obj = ResourceManager.GetObject("dealer", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap lever3 {
+            get {
+                object obj = ResourceManager.GetObject("lever3", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -133,6 +163,16 @@ namespace Ivy_C__SDEV_Final.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap SlotsBackground {
+            get {
+                object obj = ResourceManager.GetObject("SlotsBackground", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap vecteezy_dark_old_wooden_table_texture_background_top_view_2923567 {
             get {
                 object obj = ResourceManager.GetObject("vecteezy_dark-old-wooden-table-texture-background-top-view_2923567", resourceCulture);
@@ -156,16 +196,6 @@ namespace Ivy_C__SDEV_Final.Properties {
         internal static System.Drawing.Bitmap vecteezy_stationery_school_equipment_469758441 {
             get {
                 object obj = ResourceManager.GetObject("vecteezy_stationery-school-equipment_469758441", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap dealer {
-            get {
-                object obj = ResourceManager.GetObject("dealer", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
