@@ -25,7 +25,7 @@ namespace Ivy_C__SDEV_Final.Classes
 
         public DatabaseActions()
         {
-            
+            Debug.WriteLine("Database actions class instance created.");
         }
 
         public string Create_User(string name, string password = "Password")
@@ -150,6 +150,16 @@ namespace Ivy_C__SDEV_Final.Classes
                 Debug.WriteLine(Convert.ToString(ex));
                 return "ERROR";
             }
+        }
+
+        public string Get_User_Cards(string json)
+        {
+            return "OK";
+        }
+
+        public string Set_User_Cards(string json)
+        {
+            return "OK";
         }
 
         public string Set_User_Chips(int chips)
