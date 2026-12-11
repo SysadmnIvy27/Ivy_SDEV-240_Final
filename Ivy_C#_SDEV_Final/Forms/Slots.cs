@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -8,10 +7,7 @@ namespace Ivy_C__SDEV_Final.Forms
 {
     public partial class Slots : Form
     {
-        // ==========================================
         // PLAYER DATA
-        // ==========================================
-
         public int chips = Program.chips;
         public string username = Program.username;
 
@@ -22,15 +18,14 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private readonly Random random = new Random();
 
-        // ==========================================
         // SYMBOLS
-        // ==========================================
 
         private Image[] reelSymbols;
+        private Image[] leverFrames;
 
-        // ==========================================
+
         // TEST MODE
-        // ==========================================
+
 
         private bool testMode = false;
 
@@ -41,26 +36,21 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private int testOutcome = 0;
 
-        // ==========================================
-        // TIMERS
-        // ==========================================
+        //TIMERS
 
         private readonly Timer spinTimer = new Timer();
         private readonly Timer leverTimer = new Timer();
 
         private int leverFrame = 0;
 
-        // ==========================================
         // UI
-        // ==========================================
 
         private Panel sliderPanel;
         private Label betLabel;
         private Label statusLabel;
 
-        // ==========================================
         // CONSTRUCTOR
-        // ==========================================
+
 
         public Slots()
         {
@@ -79,9 +69,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
             this.KeyDown += Slots_KeyDown;
 
-            // ======================================
             // BACKGROUND
-            // ======================================
+
 
             if (Background.Image != null)
             {
@@ -97,66 +86,38 @@ namespace Ivy_C__SDEV_Final.Forms
                 c.Visible = false;
             }
 
-            // ======================================
+
             // LOAD SYMBOLS
-            // ======================================
 
             LoadSymbols();
 
-            // ======================================
-            // MAIN MENU BUTTON
-            // ======================================
-
-            MainMenuButton.SetBounds(40, 40, 160, 50);
-
-            MainMenuButton.Click -= button1_Click;
-            MainMenuButton.Click += button1_Click;
-
-            MainMenuButton.BringToFront();
-
-            // ======================================
             // MONEY DISPLAY
-            // ======================================
 
-            MoneyLabel.AutoSize = false;
-            MoneyLabel.SetBounds(1000, 40, 230, 50);
-
-            MoneyLabel.Font = new Font(
-                "Arial",
-                20,
-                FontStyle.Bold
-            );
-
-            MoneyLabel.ForeColor = Color.Gold;
-            MoneyLabel.BackColor = Color.Transparent;
-            MoneyLabel.TextAlign = ContentAlignment.MiddleCenter;
-
+            StyleLabel(MoneyLabel, 15);
+            MoneyLabel.SetBounds(1070, 40, 180, 44);
             MoneyLabel.BringToFront();
 
-            // ======================================
+            // USERNAME DISPLAY (reuses the old "Chips - $" label)
+
+            StyleLabel(label1, 13);
+            label1.SetBounds(870, 40, 190, 44);
+            label1.Text = "User: " + username;
+            label1.BringToFront();
+
             // STATUS DISPLAY
-            // ======================================
+
 
             statusLabel = new Label();
 
-            statusLabel.SetBounds(430, 35, 420, 40);
-            statusLabel.Font = new Font(
-                "Arial",
-                15,
-                FontStyle.Bold
-            );
-
-            statusLabel.ForeColor = Color.Gold;
-            statusLabel.BackColor = Color.Transparent;
-            statusLabel.TextAlign = ContentAlignment.MiddleCenter;
-            statusLabel.Text = "GOOD LUCK!";
+            StyleLabel(statusLabel, 20);
+            statusLabel.SetBounds(430, 40, 420, 44);
+            statusLabel.Text = "SLOTS";
 
             this.Controls.Add(statusLabel);
             statusLabel.BringToFront();
 
-            // ======================================
             // REELS
-            // ======================================
+
 
             SetupReel(pictureBox1, 315, 235);
             SetupReel(pictureBox2, 525, 235);
@@ -164,9 +125,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
             ShowRandomSymbols();
 
-            // ======================================
             // BET PANEL
-            // ======================================
+
 
             sliderPanel = new Panel();
 
@@ -175,16 +135,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
             betLabel = new Label();
 
-            betLabel.SetBounds(0, 3, 450, 30);
-            betLabel.Font = new Font(
-                "Arial",
-                14,
-                FontStyle.Bold
-            );
-
-            betLabel.ForeColor = Color.Gold;
-            betLabel.BackColor = Color.FromArgb(35, 35, 35);
-            betLabel.TextAlign = ContentAlignment.MiddleCenter;
+            StyleLabel(betLabel, 12);
+            betLabel.SetBounds(100, 2, 250, 32);
 
             SlotUISliderDownDown.Minimum = 5;
             SlotUISliderDownDown.Maximum = 200;
@@ -208,11 +160,11 @@ namespace Ivy_C__SDEV_Final.Forms
             SlotUISliderDownDown.Scroll +=
                 SlotUISliderDownTypeType_Scroll;
 
-            // ======================================
             // LEVER
-            // ======================================
 
-            Lever.SetBounds(950, 380, 210, 190);
+
+            // Square box so the square frames fill it; shifted left so the mount touches the machine.
+            Lever.SetBounds(928, 290, 300, 300);
 
             Lever.SizeMode = PictureBoxSizeMode.Zoom;
             Lever.BackColor = Color.Transparent;
@@ -223,16 +175,17 @@ namespace Ivy_C__SDEV_Final.Forms
             Lever.Click -= Lever_Click_1;
             Lever.Click += Lever_Click_1;
 
-            if (LeverAnimation.Images.Count > 0)
+            if (leverFrames.Length > 0)
             {
-                Lever.Image = LeverAnimation.Images[0];
+                Lever.Image = leverFrames[0];
             }
 
-            Lever.BringToFront();
+            // Behind the reels: its empty top-left corner overlaps reel 3 and would hide part of it.
+            Lever.SendToBack();
 
-            // ======================================
+
             // TIMERS
-            // ======================================
+
 
             spinTimer.Interval = 90;
             spinTimer.Tick += SpinTimer_Tick;
@@ -240,9 +193,8 @@ namespace Ivy_C__SDEV_Final.Forms
             leverTimer.Interval = 130;
             leverTimer.Tick += LeverTimer_Tick;
 
-            // ======================================
             // INITIAL DISPLAY
-            // ======================================
+
 
             UpdateMoney();
             UpdateBet();
@@ -250,9 +202,7 @@ namespace Ivy_C__SDEV_Final.Forms
             statusLabel.Text = "GOOD LUCK!";
         }
 
-        // ==========================================
         // LOAD SYMBOLS
-        // ==========================================
 
         private void LoadSymbols()
         {
@@ -263,12 +213,12 @@ namespace Ivy_C__SDEV_Final.Forms
 
                 for (int i = 0; i < ListOfIcons.Images.Count; i++)
                 {
-                    reelSymbols[i] = ListOfIcons.Images[i];
+                    reelSymbols[i] = FullRes(ListOfIcons, i);
                 }
             }
             else
             {
-                // Generate high-resolution fallback symbols.
+                // fallback symbols.
                 reelSymbols = new Image[]
                 {
                     CreateSymbol("7", Color.Red),
@@ -278,11 +228,29 @@ namespace Ivy_C__SDEV_Final.Forms
                     CreateSymbol("DIAMOND", Color.MediumPurple)
                 };
             }
+
+            leverFrames = new Image[LeverAnimation.Images.Count];
+
+            for (int i = 0; i < leverFrames.Length; i++)
+            {
+                leverFrames[i] = FullRes(LeverAnimation, i);
+            }
         }
 
-        // ==========================================
+        // ImageList shrinks every picture to its ImageSize (default 16x16), so use the
+        // original from Properties.Resources (same name, no ".png") when it exists.
+        private static Image FullRes(ImageList list, int index)
+        {
+            string name = System.IO.Path.GetFileNameWithoutExtension(list.Images.Keys[index]);
+
+            Properties.Resources.ResourceManager.IgnoreCase = true;
+
+            return Properties.Resources.ResourceManager.GetObject(name) as Image
+                ?? list.Images[index];
+        }
+
+
         // GENERATE HIGH QUALITY SYMBOLS
-        // ==========================================
 
         private Bitmap CreateSymbol(string symbol, Color color)
         {
@@ -353,9 +321,60 @@ namespace Ivy_C__SDEV_Final.Forms
             return bitmap;
         }
 
-        // ==========================================
+        // LABEL STYLE
+
+        private void StyleLabel(Label lbl, float fontSize)
+        {
+            lbl.AutoSize = false;
+            lbl.BorderStyle = BorderStyle.None;
+            lbl.BackColor = Color.Transparent;
+            lbl.ForeColor = Color.White;
+            lbl.Font = new Font("Segoe UI", fontSize, FontStyle.Bold);
+            lbl.TextAlign = ContentAlignment.MiddleCenter;
+
+            lbl.Paint -= DrawPill;
+            lbl.Paint += DrawPill;
+        }
+
+        // Draws a rounded red badge (matches the machine's lights) with white text.
+        private void DrawPill(object sender, PaintEventArgs e)
+        {
+            Label lbl = (Label)sender;
+
+            Rectangle r = new Rectangle(1, 1, lbl.Width - 3, lbl.Height - 3);
+            int d = r.Height;
+
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+
+            using (GraphicsPath path = new GraphicsPath())
+            using (LinearGradientBrush fill = new LinearGradientBrush(
+                r,
+                Color.FromArgb(215, 40, 55),
+                Color.FromArgb(115, 10, 25),
+                90f))
+            using (Pen border = new Pen(Color.FromArgb(220, 255, 255, 255), 2))
+            {
+                path.AddArc(r.X, r.Y, d, d, 90, 180);
+                path.AddArc(r.Right - d, r.Y, d, d, 270, 180);
+                path.CloseFigure();
+
+                e.Graphics.FillPath(fill, path);
+                e.Graphics.DrawPath(border, path);
+            }
+
+            TextRenderer.DrawText(
+                e.Graphics,
+                lbl.Text,
+                lbl.Font,
+                lbl.ClientRectangle,
+                lbl.ForeColor,
+                TextFormatFlags.HorizontalCenter |
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.EndEllipsis);
+        }
+
         // REEL SETUP
-        // ==========================================
+
 
         private void SetupReel(PictureBox pb, int x, int y)
         {
@@ -368,9 +387,7 @@ namespace Ivy_C__SDEV_Final.Forms
             pb.BringToFront();
         }
 
-        // ==========================================
         // KEYBOARD TEST MODE
-        // ==========================================
 
         private void Slots_KeyDown(object sender, KeyEventArgs e)
         {
@@ -417,10 +434,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
             e.SuppressKeyPress = true;
         }
-
-        // ==========================================
         // MONEY
-        // ==========================================
+
 
         private void UpdateMoney()
         {
@@ -429,9 +444,8 @@ namespace Ivy_C__SDEV_Final.Forms
             Program.chips = chips;
         }
 
-        // ==========================================
+
         // BET
-        // ==========================================
 
         private void UpdateBet()
         {
@@ -447,9 +461,8 @@ namespace Ivy_C__SDEV_Final.Forms
             UpdateBet();
         }
 
-        // ==========================================
         // RANDOM SYMBOLS
-        // ==========================================
+
 
         private void ShowRandomSymbols()
         {
@@ -466,9 +479,9 @@ namespace Ivy_C__SDEV_Final.Forms
                 reelSymbols[random.Next(reelSymbols.Length)];
         }
 
-        // ==========================================
+
         // GENERATE RESULTS
-        // ==========================================
+
 
         private void GenerateFinalResults()
         {
@@ -488,22 +501,16 @@ namespace Ivy_C__SDEV_Final.Forms
                 final2 = 0;
                 final3 = 0;
             }
-            else if (testOutcome == 2)
+            else if (testOutcome == 2 && count >= 2)
             {
                 // TWO MATCHING
                 final1 = 0;
                 final2 = 0;
                 final3 = 1;
             }
-            else if (testOutcome == 3)
+            else if (testOutcome == 3 && count >= 3)
             {
                 // LOSING SPIN
-                if (count < 3)
-                {
-                    testOutcome = 0;
-                    return;
-                }
-
                 final1 = 0;
                 final2 = 1;
                 final3 = 2;
@@ -512,9 +519,7 @@ namespace Ivy_C__SDEV_Final.Forms
             testOutcome = 0;
         }
 
-        // ==========================================
         // PULL LEVER
-        // ==========================================
 
         private void Lever_Click(object sender, EventArgs e)
         {
@@ -560,11 +565,11 @@ namespace Ivy_C__SDEV_Final.Forms
 
             leverFrame = 0;
 
-            if (LeverAnimation.Images.Count > 0)
+            if (leverFrames.Length > 0)
             {
-                Lever.Image = LeverAnimation.Images[0];
+                Lever.Image = leverFrames[0];
 
-                if (LeverAnimation.Images.Count >= 3)
+                if (leverFrames.Length >= 3)
                     leverTimer.Start();
             }
 
@@ -580,17 +585,15 @@ namespace Ivy_C__SDEV_Final.Forms
             Lever_Click(sender, e);
         }
 
-        // ==========================================
         // LEVER ANIMATION
-        // ==========================================
 
         private void LeverTimer_Tick(object sender, EventArgs e)
         {
             leverFrame++;
 
-            if (leverFrame < LeverAnimation.Images.Count)
+            if (leverFrame < leverFrames.Length)
             {
-                Lever.Image = LeverAnimation.Images[leverFrame];
+                Lever.Image = leverFrames[leverFrame];
             }
             else
             {
@@ -598,9 +601,7 @@ namespace Ivy_C__SDEV_Final.Forms
             }
         }
 
-        // ==========================================
         // SPIN ANIMATION
-        // ==========================================
 
         private void SpinTimer_Tick(object sender, EventArgs e)
         {
@@ -622,9 +623,9 @@ namespace Ivy_C__SDEV_Final.Forms
             // Reset lever.
             leverFrame = 0;
 
-            if (LeverAnimation.Images.Count > 0)
+            if (leverFrames.Length > 0)
             {
-                Lever.Image = LeverAnimation.Images[0];
+                Lever.Image = leverFrames[0];
             }
 
             SlotUISliderDownDown.Enabled = true;
@@ -638,9 +639,7 @@ namespace Ivy_C__SDEV_Final.Forms
             }
         }
 
-        // ==========================================
         // WINNING SYSTEM
-        // ==========================================
 
         private void CheckWin()
         {
@@ -715,39 +714,14 @@ namespace Ivy_C__SDEV_Final.Forms
             }
         }
 
-        // ==========================================
         // MAIN MENU
-        // ==========================================
 
         private void button1_Click(object sender, EventArgs e)
         {
-            spinTimer.Stop();
-            leverTimer.Stop();
-
-            Program.chips = chips;
-
-            foreach (Form form in Application.OpenForms)
-            {
-                if (
-                    form != this &&
-                    form.GetType().Name.Equals(
-                        "mainmenu",
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    form.Show();
-
-                    this.Close();
-
-                    return;
-                }
-            }
-
-            MessageBox.Show("Main Menu form was not found.");
+            this.Close();
         }
 
-        // ==========================================
         // DESIGNER EVENTS
-        // ==========================================
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -759,6 +733,10 @@ namespace Ivy_C__SDEV_Final.Forms
         private void label1_Click(object sender, EventArgs e)
         {
             UpdateMoney();
+        }
+
+        private void label1_Click_1(object sender, EventArgs e)
+        {
         }
 
         private void trackBar1_Scroll(object sender, EventArgs e)
@@ -781,36 +759,65 @@ namespace Ivy_C__SDEV_Final.Forms
         {
         }
 
+
+        // MAIN MENU BACK BUTTON
+        private void pictureBox4_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        // USERNAME SHOW LABEL THING
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
         private void backgroundWorker1_DoWork(
             object sender,
             System.ComponentModel.DoWorkEventArgs e)
         {
         }
 
-        // ==========================================
         // FORM CLOSING
-        // ==========================================
 
-        protected override void OnFormClosing(FormClosingEventArgs e)
+        // Runs for both the Main Menu button and the X button.
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             Program.chips = chips;
-
-            spinTimer.Stop();
-            leverTimer.Stop();
 
             spinTimer.Dispose();
             leverTimer.Dispose();
 
-            // Dispose only generated images.
-            if (ListOfIcons.Images.Count == 0 && reelSymbols != null)
+            // ImageList.Images[i] returns a new copy, so every reel image is ours to dispose.
+            foreach (Image img in reelSymbols)
             {
-                foreach (Image img in reelSymbols)
+                img.Dispose();
+            }
+
+            foreach (Image img in leverFrames)
+            {
+                img.Dispose();
+            }
+
+            base.OnFormClosed(e);
+
+            // Skip when the whole app is exiting.
+            if (e.CloseReason != CloseReason.UserClosing)
+                return;
+
+            foreach (Form form in Application.OpenForms)
+            {
+                if (
+                    form != this &&
+                    form.GetType().Name.Equals(
+                        "MainMenu",
+                        StringComparison.OrdinalIgnoreCase))
                 {
-                    img.Dispose();
+                    form.Show();
+                    return;
                 }
             }
 
-            base.OnFormClosing(e);
+            MessageBox.Show("Main Menu form was not found.");
         }
     }
 }

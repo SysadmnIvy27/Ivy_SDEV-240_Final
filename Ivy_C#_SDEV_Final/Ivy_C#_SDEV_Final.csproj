@@ -210,5 +210,11 @@
   <ItemGroup>
     <None Include="Resources\lever3.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BackArrow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SlotsBackground.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

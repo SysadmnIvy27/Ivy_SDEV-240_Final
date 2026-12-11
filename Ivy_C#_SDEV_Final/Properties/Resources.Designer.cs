@@ -63,6 +63,16 @@ namespace Ivy_C__SDEV_Final.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap BackArrow {
+            get {
+                object obj = ResourceManager.GetObject("BackArrow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap BinderPlaceholder {
             get {
                 object obj = ResourceManager.GetObject("BinderPlaceholder", resourceCulture);
@@ -146,6 +156,16 @@ namespace Ivy_C__SDEV_Final.Properties {
         internal static System.Drawing.Bitmap picSilverPackPlaceholder {
             get {
                 object obj = ResourceManager.GetObject("picSilverPackPlaceholder", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SlotsBackground {
+            get {
+                object obj = ResourceManager.GetObject("SlotsBackground", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
