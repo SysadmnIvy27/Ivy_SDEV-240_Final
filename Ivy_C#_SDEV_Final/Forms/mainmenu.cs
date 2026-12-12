@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ivy_C__SDEV_Final.Classes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -83,8 +84,18 @@ namespace Ivy_C__SDEV_Final.Forms
 
         public void RefreshValues()
         {
+            DatabaseActions DBA = new DatabaseActions();
             lblChips.Text = Convert.ToString(Program.chips);
             lblUsername.Text = Convert.ToString(Program.username);
+            /*
+            var dict = new Dictionary<string, int>
+            {
+                { "apple", 1 },
+                { "orange", 4}
+            };
+            string json = "{}";
+            DBA.Set_User_Cards(json);
+            */
         }
 
         private void btnLogin_Click(object sender, EventArgs e)

@@ -47,7 +47,7 @@ namespace Ivy_C__SDEV_Final
             if (Program.online == true)
             {
                 DatabaseActions DBA = new DatabaseActions();
-                DBA.Get_User_Chips(Program.username);
+                DBA.Get_User_Chips();
                 Debug.WriteLine("User chips: " + Convert.ToString(DBA.data["chips"]));
             }
 
@@ -57,6 +57,12 @@ namespace Ivy_C__SDEV_Final
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (txtUsername.Text.Trim() == "")
+            {
+                MessageBox.Show("Please enter a username.");
+                return;
+            }
+            
             DatabaseActions DBA = new DatabaseActions();
             String user = txtUsername.Text;
             String status = DBA.Get_User_Data(user);

@@ -109,7 +109,7 @@ namespace Ivy_C__SDEV_Final.Classes
             }
         }
 
-        public string Get_User_Chips(string user)
+        public string Get_User_Chips()
         {
             MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
             // open connection
@@ -123,7 +123,7 @@ namespace Ivy_C__SDEV_Final.Classes
 
                     var command = connection.CreateCommand();
                     command.CommandText = @"SELECT Chip_Count FROM Users WHERE Username = @user;";
-                    command.Parameters.AddWithValue("@user", user);
+                    command.Parameters.AddWithValue("@user", Program.username);
 
                     var reader = command.ExecuteReader();
 
@@ -152,14 +152,77 @@ namespace Ivy_C__SDEV_Final.Classes
             }
         }
 
-        public string Get_User_Cards(string json)
+        public string Get_User_Cards()
         {
-            return "OK";
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
+            // open connection
+            try
+            {
+                using (connection)
+                {
+                    connection.Open();
+
+                    Debug.WriteLine("Connection Successful");
+
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"SELECT Gacha_Cards FROM Users WHERE Username = @user;";
+                    command.Parameters.AddWithValue("@user", Program.username);
+
+                    var reader = command.ExecuteReader();
+
+                    var data_accessed = false;
+                    while (reader.Read())
+                    {
+                        string json = reader.GetString("Gacha_Cards");
+
+                        data.Add("Gacha_Cards", json);
+                        data_accessed = true;
+                        Debug.WriteLine("Retrieved json text: " + json + " for user " + Program.username);
+                        return "OK";
+                    }
+                    if (!data_accessed)
+                    {
+                        Debug.WriteLine("User does not exist in database.");
+                        return "NONEXISTENT_USER";
+                    }
+                }
+                return "UNEXPECTED_ERROR";
+            }
+            catch (MySqlException ex)
+            {
+                Debug.WriteLine("An error occured.");
+                Debug.WriteLine(Convert.ToString(ex));
+                return "ERROR";
+            }
         }
 
         public string Set_User_Cards(string json)
         {
-            return "OK";
+            MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
+            try
+            {
+                using (connection)
+                {
+                    connection.Open();
+
+                    Debug.WriteLine("Connection Successful");
+
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"UPDATE Users SET Gacha_Cards = @j WHERE Username = @u;";
+                    command.Parameters.AddWithValue("@j", json);
+                    command.Parameters.AddWithValue("@u", Program.username);
+
+                    command.ExecuteNonQuery();
+
+                    return "OK";
+                }
+            }
+            catch (MySqlException ex)
+            {
+                Debug.WriteLine("An error occured.");
+                Debug.WriteLine(Convert.ToString(ex));
+                return "ERROR";
+            }
         }
 
         public string Set_User_Chips(int chips)
