@@ -9,6 +9,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text.Json;
+using System.Diagnostics;
 
 namespace Ivy_C__SDEV_Final.Forms
 {
@@ -87,15 +89,24 @@ namespace Ivy_C__SDEV_Final.Forms
             DatabaseActions DBA = new DatabaseActions();
             lblChips.Text = Convert.ToString(Program.chips);
             lblUsername.Text = Convert.ToString(Program.username);
+
+            /// The following segment needs System.Text.Json to work, either a Nuget package is needed or a port to .NET 10.
+            /// A Nuget package is currently installed, and has fixed the issie. The following code in an example on how to access the database and get / set json.
             /*
-            var dict = new Dictionary<string, int>
+            if (Program.online)
             {
-                { "apple", 1 },
-                { "orange", 4}
-            };
-            string json = "{}";
-            DBA.Set_User_Cards(json);
+                var dict = new Dictionary<string, int>
+                {
+                    { "apple", 1 },
+                    { "orange", 4}
+                };
+                string json = JsonSerializer.Serialize(dict);
+                DBA.Set_User_Cards(json);
+                DBA.Get_User_Cards();
+                Debug.WriteLine(Convert.ToString(DBA.data["Gacha_Cards"]));
+            }
             */
+            
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
