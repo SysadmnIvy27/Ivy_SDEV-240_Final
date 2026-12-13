@@ -211,6 +211,7 @@
             this.Controls.Add(this.lblUsername);
             this.Controls.Add(this.btnLogin);
             this.Name = "frmMainMenu";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "mainmenu";
             this.Load += new System.EventHandler(this.frmMainMenu_Load);
             this.Shown += new System.EventHandler(this.frmMainMenu_Shown);
