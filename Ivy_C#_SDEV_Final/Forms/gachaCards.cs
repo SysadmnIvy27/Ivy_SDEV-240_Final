@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ivy_C__SDEV_Final.Classes;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -10,10 +11,11 @@ namespace Ivy_C__SDEV_Final.Forms
 {
     public partial class gachaCards : Form
     {
+        public frmMainMenu MenuForm = null;
         private readonly Random _random = new Random();
 
-        private int _userChips = 10000; // Replace with actual user chips value later
-        private string _userName = "Mr. Guy";
+        private int _userChips = Program.chips;
+        private string _userName = Program.username;
 
         public int UserChips
         {
@@ -27,9 +29,10 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private readonly Card[] _cards;
 
-        public gachaCards()
+        public gachaCards(frmMainMenu form)
         {
             InitializeComponent();
+            MenuForm = form;
 
             string resourcesDir = Path.Combine(AppContext.BaseDirectory, "Resources");
             _cards = new[]
@@ -173,6 +176,23 @@ namespace Ivy_C__SDEV_Final.Forms
                 CardValue = value;
                 CardTexturePath = texturePath;
             }
+        }
+
+        private void btnMainMenu_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void gachaCards_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            DatabaseActions databaseActions = new DatabaseActions();
+            if (Program.online)
+            {
+                databaseActions.Set_User_Chips(UserChips);
+            }
+            Program.chips = UserChips;
+            MenuForm.RefreshValues();
+            MenuForm.Show();
         }
     }
 }

@@ -202,6 +202,7 @@
             this.btnMainMenu.Size = new System.Drawing.Size(89, 81);
             this.btnMainMenu.TabIndex = 14;
             this.btnMainMenu.UseVisualStyleBackColor = false;
+            this.btnMainMenu.Click += new System.EventHandler(this.btnMainMenu_Click);
             // 
             // lblUserName
             // 
@@ -246,6 +247,7 @@
             this.Controls.Add(this.lblMainMenu);
             this.Name = "gachaCards";
             this.Text = "gachaCards";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.gachaCards_FormClosed);
             ((System.ComponentModel.ISupportInitialize)(this.picCopperPack)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIronPack)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picBronzePack)).EndInit();

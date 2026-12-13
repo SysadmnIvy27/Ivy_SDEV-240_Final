@@ -47,8 +47,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnGachaCards_Click(object sender, EventArgs e)
         {
-            gachaCards Gacha = new gachaCards(/*this*/);
-            //this.Hide();
+            gachaCards Gacha = new gachaCards(this);
+            this.Hide();
             Gacha.Show();
         }
 
