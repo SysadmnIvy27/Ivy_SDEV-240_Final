@@ -1,207 +1,178 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Ivy_C__SDEV_Final.Forms
 {
-    
     public partial class gachaCards : Form
     {
-        string jsonCardsPath = "JsonFilePathHere"; // May not need this. May hard bake the cards into program and just use json for individual user data. 
-        public int userChips = 10000; // Example value, replace with actual user chips value later on
-        public string userName_standin = "Mr. Guy";
-        public int UserChips
+        private readonly Random _random = new Random();
 
+        private int _userChips = 10000; // Replace with actual user chips value later
+        private string _userName = "Mr. Guy";
+
+        public int UserChips
         {
-            get { return userChips; }
+            get => _userChips;
             set
             {
-                userChips = value;
-                lblUserMoney.Text = $"Chips: {userChips}";
+                _userChips = value;
+                lblUserMoney.Text = $"Chips: {_userChips}";
             }
         }
+
+        private readonly Card[] _cards;
 
         public gachaCards()
         {
             InitializeComponent();
-            lblUserMoney.Text = $"Chips: {UserChips}";
-            lblUserName.Text = $"{userName_standin}";
 
-        }
-
-        Card[] cards = //ID, Weight, Value, TexturePath
+            string resourcesDir = Path.Combine(AppContext.BaseDirectory, "Resources");
+            _cards = new[]
             {
-            new Card (1, 50, 100, "C:\\Users\\Jdement3\\Documents\\Group Project\\Ivy_C#_SDEV_Final\\Resources\\gachaCard1_filler.png"), // Common card
-            new Card (2, 50, 50, "C:\\Users\\Jdement3\\Documents\\Group Project\\Ivy_C#_SDEV_Final\\Resources\\gachaCard2_filler.png"), // Common card
-            new Card (3, 30, 125, "C:\\Users\\Jdement3\\Documents\\Group Project\\Ivy_C#_SDEV_Final\\Resources\\gachaCard3_filler.png"), // Uncommon card
-            new Card (4, 15, 200, "C:\\Users\\Jdement3\\Documents\\Group Project\\Ivy_C#_SDEV_Final\\Resources\\gachaCard4_filler.png"), // Rare card
-            new Card (5, 5, 300, "C:\\Users\\Jdement3\\Documents\\Group Project\\Ivy_C#_SDEV_Final\\Resources\\gachaCard5_filler.png") // Rare card
+                new Card(1, 50, 100, Path.Combine(resourcesDir, "gachaCard1_filler.png")), // Common
+                new Card(2, 50, 50,  Path.Combine(resourcesDir, "gachaCard2_filler.png")), // Common
+                new Card(3, 30, 125, Path.Combine(resourcesDir, "gachaCard3_filler.png")), // Uncommon
+                new Card(4, 15, 200, Path.Combine(resourcesDir, "gachaCard4_filler.png")), // Rare
+                new Card(5, 5,  300, Path.Combine(resourcesDir, "gachaCard5_filler.png"))  // Rare
             };
 
-        private void btnBuyCopper_Click(object sender, EventArgs e)
-        {
-            if (UserChips >= 250)
-            {
-                UserChips -= 250;
-                lblUserMoney.Text = $"Chips: {UserChips}";
-                OpenPack(5); 
-            }
-            else if (UserChips < 250)
-            {
-                MessageBox.Show("Insufficient chips.");
-            }
+            lblUserName.Text = _userName;
+            UserChips = _userChips; // Initializes lblUserMoney
         }
 
-        private void btnBuyIron_Click(object sender, EventArgs e)
-        {
-            if (UserChips >= 500)
-            {
-                UserChips -= 500;
-                lblUserMoney.Text = $"Chips: {UserChips}";
-                OpenPack(5);
-            }
-            else if (UserChips < 500)
-            {
-                MessageBox.Show("Insufficient chips.");
-            }
-        }
+        private void btnBuyCopper_Click(object sender, EventArgs e) => TryBuyPack(cost: 250, packSize: 5);
+        private void btnBuyIron_Click(object sender, EventArgs e) => TryBuyPack(cost: 500, packSize: 5);
+        private void btnBuyBronze_Click(object sender, EventArgs e) => TryBuyPack(cost: 1000, packSize: 5);
+        private void btnBuySilver_Click(object sender, EventArgs e) => TryBuyPack(cost: 2000, packSize: 5);
+        private void btnBuyGold_Click(object sender, EventArgs e) => TryBuyPack(cost: 4000, packSize: 5);
 
-        private void btnBuyBronze_Click(object sender, EventArgs e)
+        private void TryBuyPack(int cost, int packSize)
         {
-            if (UserChips >= 1000)
-            {
-                userChips -= 1000;
-                lblUserMoney.Text = $"Chips: {userChips}";
-                OpenPack(5);
-            }
-            else if (UserChips < 1000)
+            if (UserChips < cost)
             {
                 MessageBox.Show("Insufficient chips.");
+                return;
             }
-        }
 
-        private void btnBuySilver_Click(object sender, EventArgs e)
-        {
-            if (UserChips >= 2000)
-            {
-                userChips -= 2000;
-                lblUserMoney.Text = $"Chips: {userChips}";
-                OpenPack(5);
-            }
-            else if(UserChips < 2000)
-            {
-                MessageBox.Show("Insufficient chips.");
-            }
-        }
-
-        private void btnBuyGold_Click(object sender, EventArgs e)
-        {
-            if (UserChips >= 4000)
-            {
-                userChips -= 4000;
-                lblUserMoney.Text = $"Chips: {userChips}";
-                OpenPack(5);
-            }
-            else if (UserChips < 4000)
-            {
-                MessageBox.Show("Insufficient chips.");
-            }
+            UserChips -= cost;
+            OpenPack(packSize);
         }
 
         private void btnViewBinder_Click(object sender, EventArgs e)
         {
-            gachaCardsBinder binderForm = new gachaCardsBinder(); // FIX THIS!!
-            binderForm.Owner = this; // Sets the owner of the binder form to the current gachaCards form
-            string userName_standin = lblUserName.Text;
-            int userChips = UserChips;
-            binderForm = new gachaCardsBinder(userName_standin, userChips);
+            var binderForm = new gachaCardsBinder(lblUserName.Text, UserChips)
+            {
+                Owner = this
+            };
+
             binderForm.Show();
-            this.Hide();
+            Hide();
         }
+
+        public void OpenPack(int packSize)
+        {
+            int totalWeight = _cards.Sum(c => c.CardWeight);
+            if (totalWeight <= 0)
+            {
+                return;
+            }
+
+            var pulledCards = new List<Card>(packSize);
+
+            for (int i = 0; i < packSize; i++)
+            {
+                Card pulled = RollCard(totalWeight);
+                pulledCards.Add(pulled);
+                UserChips += pulled.CardValue;
+            }
+
+            var summary = new StringBuilder("You pulled the following cards:\n");
+
+            foreach (Card card in pulledCards)
+            {
+                summary.AppendLine($"Card ID: {card.CardId}, Value: {card.CardValue}");
+                ShowCardPopup(card);
+            }
+
+            MessageBox.Show(summary.ToString());
+        }
+
+        private Card RollCard(int totalWeight)
+        {
+            int roll = _random.Next(0, totalWeight);
+            int cumulativeWeight = 0;
+
+            foreach (Card card in _cards)
+            {
+                cumulativeWeight += card.CardWeight;
+                if (roll < cumulativeWeight)
+                {
+                    return card;
+                }
+            }
+
+            return _cards[_cards.Length - 1];
+        }
+
+        private void ShowCardPopup(Card card)
+        {
+            if (!File.Exists(card.CardTexturePath))
+            {
+                MessageBox.Show($"Missing card image: {card.CardTexturePath}");
+                return;
+            }
+
+            using (Image img = Image.FromFile(card.CardTexturePath))
+            using (Form popupForm = new Form())
+            {
+                popupForm.StartPosition = FormStartPosition.CenterParent;
+                popupForm.ClientSize = new Size(298, 494);
+                popupForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                popupForm.MaximizeBox = false;
+                popupForm.MinimizeBox = false;
+                popupForm.ControlBox = false;
+
+                var btnNext = new Button
+                {
+                    Text = "Next",
+                    Dock = DockStyle.Bottom,
+                    Height = 30
+                };
+                btnNext.Click += (s, e) => popupForm.Close();
+
+                var pb = new PictureBox
+                {
+                    Dock = DockStyle.Fill,
+                    Image = img,
+                    SizeMode = PictureBoxSizeMode.Zoom
+                };
+
+                popupForm.Controls.Add(pb);
+                popupForm.Controls.Add(btnNext);
+                popupForm.AcceptButton = btnNext;
+                popupForm.ShowDialog(this);
+            }
+        }
+
         public class Card
         {
-            public int cardID;
-            public int cardWeight;
-            public int cardValue;
-            public string cardTexturePath;
+            public int CardId { get; }
+            public int CardWeight { get; }
+            public int CardValue { get; }
+            public string CardTexturePath { get; }
 
             public Card(int id, int weight, int value, string texturePath)
             {
-                cardID = id;
-                cardWeight = weight;
-                cardValue = value;
-                cardTexturePath = texturePath; // Assuming the texture files are named after the card ID and stored in a folder named "CardTextures"
+                CardId = id;
+                CardWeight = weight;
+                CardValue = value;
+                CardTexturePath = texturePath;
             }
-
-        };
-
-        
-        
-        public void OpenPack(int packSize) // Need to go back and adjust this method 
-        {
-            Random rand = new Random();
-            List<Card> pulledCards = new List<Card>();
-            for (int i = 0; i < packSize; i++)
-            {
-                int totalWeight = cards.Sum(c => c.cardWeight);
-                int randomValue = rand.Next(0, totalWeight);
-                int cumulativeWeight = 0;
-                foreach (var card in cards)
-                {
-                    cumulativeWeight += card.cardWeight;
-                    if (randomValue < cumulativeWeight)
-                    {
-                        pulledCards.Add(card);
-                        UserChips += card.cardValue;
-                        break;
-                    }
-                }
-            }
-            // Display the pulled cards and their values
-            string message = "You pulled the following cards:\n";
-            foreach (var card in pulledCards)
-            {
-                message += $"Card ID: {card.cardID}, Value: {card.cardValue}\n";
-                using(Image img = Image.FromFile(card.cardTexturePath))
-                using (Form popupForm = new Form())
-                {
-                    popupForm.StartPosition = FormStartPosition.CenterParent;
-                    popupForm.ClientSize = new Size(298, 494);
-                    popupForm.FormBorderStyle = FormBorderStyle.FixedDialog;
-                    popupForm.MaximizeBox = false;
-                    popupForm.MinimizeBox = false;
-                    popupForm.ControlBox = false;
-
-                    Button btnNext = new Button
-                    {
-                        Text = "Next",
-                        Dock = DockStyle.Bottom,
-                        Height = 30
-                    };
-
-                    btnNext.Click += (s, e) => popupForm.Close();
-
-                    PictureBox pb = new PictureBox
-                    {
-                        Dock = DockStyle.Fill,
-                        Image = img,
-                        SizeMode = PictureBoxSizeMode.Zoom
-                    };
-                    popupForm.Controls.Add(btnNext);
-                    popupForm.Controls.Add(pb);
-                    popupForm.AcceptButton = btnNext;
-                    popupForm.ShowDialog(this);
-                }
-            }
-            MessageBox.Show(message);
         }
-
-
     }
 }

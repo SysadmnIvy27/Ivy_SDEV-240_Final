@@ -12,21 +12,24 @@ namespace Ivy_C__SDEV_Final.Forms
 {
     public partial class gachaCardsBinder : Form
     {
-        private string _userName_standin;
-        private int _userChips;
-        public gachaCardsBinder(string userName_standin, int userChips)
+        private readonly string _userName;
+        private readonly int _userChips;
+
+        public gachaCardsBinder(string userName, int userChips)
         {
             InitializeComponent();
-            _userName_standin = userName_standin;
+
+            _userName = userName;
             _userChips = userChips;
-            lblUserName.Text = _userName_standin;
-            lblUserMoney.Text = $"Chips: {userChips}";
+
+            lblUserName.Text = _userName;
+            lblUserMoney.Text = $"Chips: {_userChips}";
         }
 
         private void btnBackToGacha_Click(object sender, EventArgs e)
-        { 
-            this.Owner.Show();
-            this.Close();
+        {
+            Owner?.Show();
+            Close();
         }
     }
 }
