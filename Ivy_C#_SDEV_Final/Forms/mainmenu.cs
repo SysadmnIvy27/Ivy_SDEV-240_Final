@@ -61,8 +61,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnSlots_Click(object sender, EventArgs e)
         {
-            Slots Slots = new Slots(/*this*/);
-            //this.Hide();
+            Slots Slots = new Slots(this);
+            this.Hide();
             Slots.Show();
         }
 
