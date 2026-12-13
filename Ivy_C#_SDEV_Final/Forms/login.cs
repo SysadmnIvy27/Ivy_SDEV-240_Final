@@ -44,13 +44,6 @@ namespace Ivy_C__SDEV_Final
                 Program.online = false;
             }
 
-            if (Program.online == true)
-            {
-                DatabaseActions DBA = new DatabaseActions();
-                DBA.Get_User_Chips();
-                Debug.WriteLine("User chips: " + Convert.ToString(DBA.data["chips"]));
-            }
-
             MenuForm.Show();
             MenuForm.Login();
         }
