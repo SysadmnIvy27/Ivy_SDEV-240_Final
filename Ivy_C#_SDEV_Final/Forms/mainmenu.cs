@@ -54,8 +54,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnRoulette_Click(object sender, EventArgs e)
         {
-            roulette Roulette = new roulette(/*this*/);
-            //this.Hide();
+            roulette Roulette = new roulette(this);
+            this.Hide();
             Roulette.Show();
         }
 
