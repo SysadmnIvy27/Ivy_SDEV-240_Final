@@ -131,6 +131,7 @@
             this.btnMainMenu.TabIndex = 4;
             this.btnMainMenu.Text = "Main Menu";
             this.btnMainMenu.UseVisualStyleBackColor = true;
+            this.btnMainMenu.Click += new System.EventHandler(this.btnMainMenu_Click);
             // 
             // btnStart
             // 
@@ -172,7 +173,6 @@
             this.btn1.TabIndex = 8;
             this.btn1.Text = "1";
             this.btn1.UseVisualStyleBackColor = false;
-            //this.btn1.Click += new System.EventHandler(this.btn1_Click);
             // 
             // btn2
             // 
@@ -742,6 +742,7 @@
             this.Controls.Add(this.lblChipsNumber);
             this.Controls.Add(this.lblChipsDNU);
             this.Name = "roulette";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.roulette_FormClosed);
             ((System.ComponentModel.ISupportInitialize)(this.pictWheel)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictBox)).EndInit();
             this.ResumeLayout(false);

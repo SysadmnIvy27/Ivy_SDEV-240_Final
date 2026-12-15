@@ -31,7 +31,7 @@ namespace Ivy_C__SDEV_Final.Forms
             { 
                 if (value < 0)
                 {
-                    Program.chips = value;
+                    Program.chips = 0;
                     this.Close();
                 }
                 lblChipsNumber.Text = Convert.ToString(value); 
@@ -177,7 +177,7 @@ namespace Ivy_C__SDEV_Final.Forms
                     {
                         if (pocket.Key == betNumbers[i].Item1)
                         {
-                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                            Chips = Chips + (betNumbers[i].Item2 * 36);
                         }
                         if ((pocket.Key == "1" || pocket.Key == "3" || pocket.Key == "5" || pocket.Key == "7" || pocket.Key == "9" || pocket.Key == "11" ||
                             pocket.Key == "13" || pocket.Key == "15" || pocket.Key == "17" || pocket.Key == "19" || pocket.Key == "21" || pocket.Key == "23"
@@ -185,6 +185,59 @@ namespace Ivy_C__SDEV_Final.Forms
                             && betNumbers[i].Item1 == "Odd")
                         {
                             Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "2" || pocket.Key == "4" || pocket.Key == "6" || pocket.Key == "8" || pocket.Key == "10" || pocket.Key == "12" ||
+                            pocket.Key == "14" || pocket.Key == "16" || pocket.Key == "18" || pocket.Key == "20" || pocket.Key == "22" || pocket.Key == "24"
+                            || pocket.Key == "26" || pocket.Key == "28" || pocket.Key == "30" || pocket.Key == "32" || pocket.Key == "34" || pocket.Key == "36")
+                            && betNumbers[i].Item1 == "Even")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "1" || pocket.Key == "3" || pocket.Key == "5" || pocket.Key == "7" || pocket.Key == "9" || pocket.Key == "12" ||
+            pocket.Key == "14" || pocket.Key == "16" || pocket.Key == "18" || pocket.Key == "19" || pocket.Key == "21" || pocket.Key == "23"
+    || pocket.Key == "25" || pocket.Key == "27" || pocket.Key == "30" || pocket.Key == "32" || pocket.Key == "34" || pocket.Key == "36")
+    && betNumbers[i].Item1 == "Red")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "2" || pocket.Key == "4" || pocket.Key == "6" || pocket.Key == "8" || pocket.Key == "10" || pocket.Key == "11" ||
+    pocket.Key == "13" || pocket.Key == "15" || pocket.Key == "17" || pocket.Key == "20" || pocket.Key == "22" || pocket.Key == "24"
+    || pocket.Key == "26" || pocket.Key == "28" || pocket.Key == "29" || pocket.Key == "31" || pocket.Key == "33" || pocket.Key == "35")
+    && betNumbers[i].Item1 == "Black")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "1" || pocket.Key == "2" || pocket.Key == "3" || pocket.Key == "4" || pocket.Key == "5" || pocket.Key == "6" ||
+    pocket.Key == "7" || pocket.Key == "8" || pocket.Key == "9" || pocket.Key == "10" || pocket.Key == "11" || pocket.Key == "12"
+    || pocket.Key == "13" || pocket.Key == "14" || pocket.Key == "15" || pocket.Key == "16" || pocket.Key == "17" || pocket.Key == "18")
+    && betNumbers[i].Item1 == "1-18")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "19" || pocket.Key == "20" || pocket.Key == "21" || pocket.Key == "22" || pocket.Key == "23" || pocket.Key == "24" ||
+    pocket.Key == "25" || pocket.Key == "26" || pocket.Key == "27" || pocket.Key == "28" || pocket.Key == "29" || pocket.Key == "30"
+    || pocket.Key == "31" || pocket.Key == "32" || pocket.Key == "33" || pocket.Key == "34" || pocket.Key == "35" || pocket.Key == "36")
+    && betNumbers[i].Item1 == "19-36")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 2);
+                        }
+                        if ((pocket.Key == "1" || pocket.Key == "2" || pocket.Key == "3" || pocket.Key == "4" || pocket.Key == "5" || pocket.Key == "6" ||
+pocket.Key == "7" || pocket.Key == "8" || pocket.Key == "9" || pocket.Key == "10" || pocket.Key == "11" || pocket.Key == "12")
+&& betNumbers[i].Item1 == "1st 12")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 3);
+                        }
+                        if ((pocket.Key == "13" || pocket.Key == "14" || pocket.Key == "15" || pocket.Key == "16" || pocket.Key == "17" || pocket.Key == "18" || 
+                            pocket.Key == "19" || pocket.Key == "20" || pocket.Key == "21" || pocket.Key == "22" || pocket.Key == "23" || pocket.Key == "24")
+&& betNumbers[i].Item1 == "2nd 12")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 3);
+                        }
+                        if (( pocket.Key == "25" || pocket.Key == "26" || pocket.Key == "27" || pocket.Key == "28" || pocket.Key == "29" || pocket.Key == "30"
+|| pocket.Key == "31" || pocket.Key == "32" || pocket.Key == "33" || pocket.Key == "34" || pocket.Key == "35" || pocket.Key == "36")
+&& betNumbers[i].Item1 == "3rd 12")
+                        {
+                            Chips = Chips + (betNumbers[i].Item2 * 3);
                         }
                     }
                     Debug.WriteLine(pocket.Key);
@@ -200,7 +253,7 @@ namespace Ivy_C__SDEV_Final.Forms
         { 
             Button clickedButt = (Button)sender;
             string ButtText = clickedButt.Text;
-            if ((clickedButt != null) && (txtBetAmount.Text != ""))
+            if ((clickedButt != null) && (txtBetAmount.Text != "") && (Int32.TryParse(txtBetAmount.Text, out int jimm)))
             {
                 if(Int32.TryParse(clickedButt.Text, out int value))
                 {
@@ -234,195 +287,205 @@ namespace Ivy_C__SDEV_Final.Forms
                 }
             }
         }
-/*
-        public void btn1_Click(object sender, EventArgs e)
+
+        private void btnMainMenu_Click(object sender, EventArgs e)
         {
-            btn1amt = Convert.ToInt32(txtBetAmount.Text);
-        }
-        public void btn2_Click(object sender, EventArgs e)
-        {
-            btn2amt = Convert.ToInt32(txtBetAmount.Text);
+            this.Close()
         }
 
-        public void btn3_Click(object sender, EventArgs e)
+        private void roulette_FormClosed(object sender, FormClosedEventArgs e)
         {
-            btn3amt = Convert.ToInt32(txtBetAmount.Text);
-        }
 
-        public void btn4_Click(object sender, EventArgs e)
-        {
-            btn4amt = Convert.ToInt32(txtBetAmount.Text);
         }
+        /*
+public void btn1_Click(object sender, EventArgs e)
+{
+  btn1amt = Convert.ToInt32(txtBetAmount.Text);
+}
+public void btn2_Click(object sender, EventArgs e)
+{
+  btn2amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn5_Click(object sender, EventArgs e)
-        {
-            btn5amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn3_Click(object sender, EventArgs e)
+{
+  btn3amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn6_Click(object sender, EventArgs e)
-        {
-            btn6amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn4_Click(object sender, EventArgs e)
+{
+  btn4amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn7_Click(object sender, EventArgs e)
-        {
-            btn7amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn5_Click(object sender, EventArgs e)
+{
+  btn5amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn8_Click(object sender, EventArgs e)
-        {
-            btn8amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn6_Click(object sender, EventArgs e)
+{
+  btn6amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn9_Click(object sender, EventArgs e)
-        {
-            btn9amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn7_Click(object sender, EventArgs e)
+{
+  btn7amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn10_Click(object sender, EventArgs e)
-        {
-            btn10amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn8_Click(object sender, EventArgs e)
+{
+  btn8amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn11_Click(object sender, EventArgs e)
-        {
-            btn11amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn9_Click(object sender, EventArgs e)
+{
+  btn9amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn12_Click(object sender, EventArgs e)
-        {
-            btn12amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn10_Click(object sender, EventArgs e)
+{
+  btn10amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn13_Click(object sender, EventArgs e)
-        {
-            btn13amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn11_Click(object sender, EventArgs e)
+{
+  btn11amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn14_Click(object sender, EventArgs e)
-        {
-            btn14amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn12_Click(object sender, EventArgs e)
+{
+  btn12amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn15_Click(object sender, EventArgs e)
-        {
-            btn15amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn13_Click(object sender, EventArgs e)
+{
+  btn13amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn16_Click(object sender, EventArgs e)
-        {
-            btn16amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn14_Click(object sender, EventArgs e)
+{
+  btn14amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn17_Click(object sender, EventArgs e)
-        {
-            btn17amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn15_Click(object sender, EventArgs e)
+{
+  btn15amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn18_Click(object sender, EventArgs e)
-        {
-            btn18amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn16_Click(object sender, EventArgs e)
+{
+  btn16amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn19_Click(object sender, EventArgs e)
-        {
-            btn19amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn17_Click(object sender, EventArgs e)
+{
+  btn17amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn20_Click(object sender, EventArgs e)
-        {
-            btn20amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn18_Click(object sender, EventArgs e)
+{
+  btn18amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn21_Click(object sender, EventArgs e)
-        {
-            btn21amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn19_Click(object sender, EventArgs e)
+{
+  btn19amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn22_Click(object sender, EventArgs e)
-        {
-            btn22amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn20_Click(object sender, EventArgs e)
+{
+  btn20amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn23_Click(object sender, EventArgs e)
-        {
-            btn23amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn21_Click(object sender, EventArgs e)
+{
+  btn21amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn24_Click(object sender, EventArgs e)
-        {
-            btn24amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn22_Click(object sender, EventArgs e)
+{
+  btn22amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn25_Click(object sender, EventArgs e)
-        {
-            btn25amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn23_Click(object sender, EventArgs e)
+{
+  btn23amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn26_Click(object sender, EventArgs e)
-        {
-            btn26amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn24_Click(object sender, EventArgs e)
+{
+  btn24amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn27_Click(object sender, EventArgs e)
-        {
-            btn27amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn25_Click(object sender, EventArgs e)
+{
+  btn25amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn28_Click(object sender, EventArgs e)
-        {
-            btn28amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn26_Click(object sender, EventArgs e)
+{
+  btn26amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn29_Click(object sender, EventArgs e)
-        {
-            btn29amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn27_Click(object sender, EventArgs e)
+{
+  btn27amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn30_Click(object sender, EventArgs e)
-        {
-            btn30amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn28_Click(object sender, EventArgs e)
+{
+  btn28amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn31_Click(object sender, EventArgs e)
-        {
-            btn31amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn29_Click(object sender, EventArgs e)
+{
+  btn29amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn32_Click(object sender, EventArgs e)
-        {
-            btn32amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn30_Click(object sender, EventArgs e)
+{
+  btn30amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn33_Click(object sender, EventArgs e)
-        {
-            btn33amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn31_Click(object sender, EventArgs e)
+{
+  btn31amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn34_Click(object sender, EventArgs e)
-        {
-            btn34amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn32_Click(object sender, EventArgs e)
+{
+  btn32amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn35_Click(object sender, EventArgs e)
-        {
-            btn35amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn33_Click(object sender, EventArgs e)
+{
+  btn33amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn36_Click(object sender, EventArgs e)
-        {
-            btn36amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn34_Click(object sender, EventArgs e)
+{
+  btn34amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn0_Click(object sender, EventArgs e)
-        {
-            btn0amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn35_Click(object sender, EventArgs e)
+{
+  btn35amt = Convert.ToInt32(txtBetAmount.Text);
+}
 
-        public void btn00_Click(object sender, EventArgs e)
-        {
-            btn00amt = Convert.ToInt32(txtBetAmount.Text);
-        }
+public void btn36_Click(object sender, EventArgs e)
+{
+  btn36amt = Convert.ToInt32(txtBetAmount.Text);
+}
+
+public void btn0_Click(object sender, EventArgs e)
+{
+  btn0amt = Convert.ToInt32(txtBetAmount.Text);
+}
+
+public void btn00_Click(object sender, EventArgs e)
+{
+  btn00amt = Convert.ToInt32(txtBetAmount.Text);
+}
 */
     }
 
