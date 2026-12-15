@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ivy_C__SDEV_Final.Classes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,6 +15,8 @@ namespace Ivy_C__SDEV_Final.Forms
 {
     public partial class roulette : Form
     {
+
+        public frmMainMenu MenuForm = null; 
         public int chips = Program.chips;
         public int randomNumberU = 0;
         
@@ -61,9 +64,10 @@ namespace Ivy_C__SDEV_Final.Forms
 
             return rotatedBmp;
         }
-        public roulette()
+        public roulette(frmMainMenu form)
         {
             InitializeComponent();
+            MenuForm = form;
             btn1.Click += new System.EventHandler(this.Button_click);
             btn2.Click += new System.EventHandler(this.Button_click);
             btn3.Click += new System.EventHandler(this.Button_click);
@@ -290,12 +294,19 @@ pocket.Key == "7" || pocket.Key == "8" || pocket.Key == "9" || pocket.Key == "10
 
         private void btnMainMenu_Click(object sender, EventArgs e)
         {
-            this.Close()
+            this.Close();
         }
 
         private void roulette_FormClosed(object sender, FormClosedEventArgs e)
         {
-
+            DatabaseActions databaseActions = new DatabaseActions();
+            if (Program.online)
+            {
+                databaseActions.Set_User_Chips(Chips);
+            }
+            Program.chips = (Chips);
+            MenuForm.RefreshValues();
+            MenuForm.Show();
         }
         /*
 public void btn1_Click(object sender, EventArgs e)
