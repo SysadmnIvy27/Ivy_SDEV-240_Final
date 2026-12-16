@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ivy_C__SDEV_Final.Classes;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -8,6 +9,7 @@ namespace Ivy_C__SDEV_Final.Forms
     public partial class Slots : Form
     {
         // PLAYER DATA
+        public frmMainMenu MenuForm = null;
         public int chips = Program.chips;
         public string username = Program.username;
 
@@ -51,10 +53,9 @@ namespace Ivy_C__SDEV_Final.Forms
 
         // CONSTRUCTOR
 
-        public Form MenuForm = null;
 
 
-        public Slots(Form form)
+        public Slots(frmMainMenu form)
         {
             InitializeComponent();
 
@@ -777,7 +778,16 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void Slots_FormClosed(object sender, FormClosedEventArgs e)
         {
-            MenuForm?.Show();
+        
+                DatabaseActions databaseActions = new DatabaseActions();
+                if (Program.online)
+                {
+                    databaseActions.Set_User_Chips(chips);
+                }
+                Program.chips = (chips);
+                MenuForm.RefreshValues();
+                MenuForm.Show();
+        
         }
 
         private void backgroundWorker1_DoWork(
