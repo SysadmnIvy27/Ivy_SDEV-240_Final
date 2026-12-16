@@ -93,6 +93,56 @@ namespace Ivy_C__SDEV_Final.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap gachaCard1_filler {
+            get {
+                object obj = ResourceManager.GetObject("gachaCard1_filler", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap gachaCard2_filler {
+            get {
+                object obj = ResourceManager.GetObject("gachaCard2_filler", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap gachaCard3_filler {
+            get {
+                object obj = ResourceManager.GetObject("gachaCard3_filler", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap gachaCard4_filler {
+            get {
+                object obj = ResourceManager.GetObject("gachaCard4_filler", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap gachaCard5_filler {
+            get {
+                object obj = ResourceManager.GetObject("gachaCard5_filler", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap lever3 {
             get {
                 object obj = ResourceManager.GetObject("lever3", resourceCulture);
