@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ivy_C__SDEV_Final.Classes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,6 +9,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text.Json;
+using System.Diagnostics;
 
 namespace Ivy_C__SDEV_Final.Forms
 {
@@ -21,17 +24,11 @@ namespace Ivy_C__SDEV_Final.Forms
         private void btnExit_Click(object sender, EventArgs e)
         {
             DialogResult dialogResult = MessageBox.Show("Are you sure you want to exit?", "Exit application?",MessageBoxButtons.YesNo);
-            try
+            if(dialogResult == DialogResult.Yes)
             {
-                if(dialogResult == DialogResult.Yes)
-                {
-                    Environment.Exit(0);
-                }
+                Application.Exit();
             }
-            catch
-            {
 
-            }
         }
 
         private void frmMainMenu_Load(object sender, EventArgs e)
@@ -57,15 +54,15 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnRoulette_Click(object sender, EventArgs e)
         {
-            roulette Roulette = new roulette(/*this*/);
-            //this.Hide();
+            roulette Roulette = new roulette(this);
+            this.Hide();
             Roulette.Show();
         }
 
         private void btnSlots_Click(object sender, EventArgs e)
         {
-            Slots Slots = new Slots(/*this*/);
-            //this.Hide();
+            Slots Slots = new Slots(this);
+            this.Hide();
             Slots.Show();
         }
 
@@ -91,6 +88,7 @@ namespace Ivy_C__SDEV_Final.Forms
         {
             lblChips.Text = Convert.ToString(Program.chips);
             lblUsername.Text = Convert.ToString(Program.username);
+
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
