@@ -196,6 +196,12 @@ namespace Ivy_C__SDEV_Final
                 chipRefreshTimer.Stop();
                 chipRefreshTimer.Dispose();
             }
+            DatabaseActions databaseActions = new DatabaseActions();
+            if (Program.online)
+            {
+                databaseActions.Set_User_Chips(Program.chips);
+            }
+            MenuForm.RefreshValues();
             MenuForm.Show();
         }
 
