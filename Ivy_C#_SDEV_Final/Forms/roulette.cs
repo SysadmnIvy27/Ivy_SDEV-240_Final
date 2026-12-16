@@ -257,7 +257,7 @@ pocket.Key == "7" || pocket.Key == "8" || pocket.Key == "9" || pocket.Key == "10
         { 
             Button clickedButt = (Button)sender;
             string ButtText = clickedButt.Text;
-            if ((clickedButt != null) && (txtBetAmount.Text != "") && (Int32.TryParse(txtBetAmount.Text, out int jimm)))
+            if ((clickedButt != null) && (txtBetAmount.Text != "") && (Int32.TryParse(txtBetAmount.Text, out int jimm)) && (Convert.ToInt32(txtBetAmount.Text) > 0))
             {
                 if(Int32.TryParse(clickedButt.Text, out int value))
                 {
