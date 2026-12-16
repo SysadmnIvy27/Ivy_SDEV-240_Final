@@ -82,6 +82,7 @@ namespace Ivy_C__SDEV_Final.Forms
         {
             btnLogin.Enabled = true;
             RefreshValues();
+            UpdateMilestone();
         }
 
         public void RefreshValues()
@@ -90,7 +91,27 @@ namespace Ivy_C__SDEV_Final.Forms
             lblUsername.Text = Convert.ToString(Program.username);
 
         }
-
+        private void UpdateMilestone()
+        {
+            if (Program.online)
+            {
+                DatabaseActions DBA = new DatabaseActions();
+                DBA.Get_User_Data(Program.username);
+                int m_num = Convert.ToInt32(DBA.data["m_num"]);
+                int m_val = Convert.ToInt32(DBA.data["m_val"]);
+                while (m_val < Program.chips)
+                {
+                    DBA.Set_User_Milestone_Value(m_val);
+                    m_val = Convert.ToInt32(DBA.data["m_val"]);
+                }
+                m_num = Convert.ToInt32(DBA.data["m_num"]);
+                m_val = Convert.ToInt32(DBA.data["m_val"]);
+                prgMilestone.Value = (Program.chips / m_val) * 100;
+                lblMilestoneProgress.Text = ($"{Convert.ToString(Program.chips)}/{Convert.ToString(m_val)}");
+                lblMilestoneNum.Text = ($"Milestone Number {Convert.ToString(m_num)}");
+            }
+            
+        }
         private void btnLogin_Click(object sender, EventArgs e)
         {
             this.Hide();

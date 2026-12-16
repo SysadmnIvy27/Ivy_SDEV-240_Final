@@ -43,7 +43,11 @@
             this.btnRoulette = new System.Windows.Forms.Button();
             this.btnSlots = new System.Windows.Forms.Button();
             this.btnTexasHoldEm = new System.Windows.Forms.Button();
+            this.prgMilestone = new System.Windows.Forms.ProgressBar();
+            this.lblMilestoneProgress = new System.Windows.Forms.Label();
+            this.lblMilestoneNum = new System.Windows.Forms.Label();
             this.tctrlMenu.SuspendLayout();
+            this.tpgMilestones.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnLogin
@@ -125,6 +129,9 @@
             // 
             // tpgMilestones
             // 
+            this.tpgMilestones.Controls.Add(this.lblMilestoneNum);
+            this.tpgMilestones.Controls.Add(this.lblMilestoneProgress);
+            this.tpgMilestones.Controls.Add(this.prgMilestone);
             this.tpgMilestones.Location = new System.Drawing.Point(4, 22);
             this.tpgMilestones.Name = "tpgMilestones";
             this.tpgMilestones.Padding = new System.Windows.Forms.Padding(3);
@@ -193,6 +200,31 @@
             this.btnTexasHoldEm.UseVisualStyleBackColor = true;
             this.btnTexasHoldEm.Click += new System.EventHandler(this.btnTexasHoldEm_Click);
             // 
+            // prgMilestone
+            // 
+            this.prgMilestone.Location = new System.Drawing.Point(26, 221);
+            this.prgMilestone.Name = "prgMilestone";
+            this.prgMilestone.Size = new System.Drawing.Size(505, 23);
+            this.prgMilestone.TabIndex = 0;
+            // 
+            // lblMilestoneProgress
+            // 
+            this.lblMilestoneProgress.AutoSize = true;
+            this.lblMilestoneProgress.Location = new System.Drawing.Point(23, 279);
+            this.lblMilestoneProgress.Name = "lblMilestoneProgress";
+            this.lblMilestoneProgress.Size = new System.Drawing.Size(24, 13);
+            this.lblMilestoneProgress.TabIndex = 1;
+            this.lblMilestoneProgress.Text = "0/0";
+            // 
+            // lblMilestoneNum
+            // 
+            this.lblMilestoneNum.AutoSize = true;
+            this.lblMilestoneNum.Location = new System.Drawing.Point(26, 251);
+            this.lblMilestoneNum.Name = "lblMilestoneNum";
+            this.lblMilestoneNum.Size = new System.Drawing.Size(13, 13);
+            this.lblMilestoneNum.TabIndex = 2;
+            this.lblMilestoneNum.Text = "1";
+            // 
             // frmMainMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -216,6 +248,8 @@
             this.Load += new System.EventHandler(this.frmMainMenu_Load);
             this.Shown += new System.EventHandler(this.frmMainMenu_Shown);
             this.tctrlMenu.ResumeLayout(false);
+            this.tpgMilestones.ResumeLayout(false);
+            this.tpgMilestones.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -238,5 +272,8 @@
         private System.Windows.Forms.Button btnRoulette;
         private System.Windows.Forms.Button btnSlots;
         private System.Windows.Forms.Button btnTexasHoldEm;
+        private System.Windows.Forms.Label lblMilestoneProgress;
+        private System.Windows.Forms.ProgressBar prgMilestone;
+        private System.Windows.Forms.Label lblMilestoneNum;
     }
 }
