@@ -19,6 +19,7 @@ namespace Ivy_C__SDEV_Final.Forms
         public int playerScore = 0;
         public int dealerScore = 0;
         public bool gameOver = true;
+        public bool turn1 = true;
         public int currBet = 0;
         public int chipsAmt = Program.chips;
         public frmMainMenu MenuForm = null;
@@ -61,6 +62,7 @@ namespace Ivy_C__SDEV_Final.Forms
                 lblChips.Text = Convert.ToString(chipsAmt);
                 playerScore = 0;
                 dealerScore = 0;
+                turn1 = true;
                 CardGen.ResetDeck();
                 Tuple<int, string> currCard = CardGen.GenerateCard();
                 playerScore += fixCard(currCard);
@@ -120,23 +122,26 @@ namespace Ivy_C__SDEV_Final.Forms
         }
         private void stand()
         {
-            if (playerScore <= 21)
+            if (!gameOver)
             {
-                Tuple<int, string> currCard = CardGen.GenerateCard();
-                dealerScore += fixCard(currCard);
-                lblDealer.Text = lblDealer.Text.Replace("?", currCard.Item2);
-                while (dealerScore < 17)
+                if (playerScore <= 21)
                 {
-                    currCard = CardGen.GenerateCard();
+                    Tuple<int, string> currCard = CardGen.GenerateCard();
                     dealerScore += fixCard(currCard);
-                    lblDealer.Text += $", {currCard.Item2}";
+                    lblDealer.Text = lblDealer.Text.Replace("?", currCard.Item2);
+                    while (dealerScore < 17)
+                    {
+                        currCard = CardGen.GenerateCard();
+                        dealerScore += fixCard(currCard);
+                        lblDealer.Text += $", {currCard.Item2}";
+                    }
                 }
+                else
+                {
+                    dealerScore = 21;
+                }
+                end_game();
             }
-            else
-            {
-                dealerScore = 21;
-            }
-            end_game();
         }
         private void btnStand_Click(object sender, EventArgs e) => stand();
 
@@ -144,6 +149,7 @@ namespace Ivy_C__SDEV_Final.Forms
         {
             if (!gameOver)
             {
+                turn1 = false;
                 Tuple<int, string> currCard = CardGen.GenerateCard();
                 playerScore += fixCard(currCard);
                 lblPlayer.Text += $", {currCard.Item2}";
@@ -183,7 +189,7 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnDouble_Click(object sender, EventArgs e)
         {
-            if (!gameOver)
+            if (!gameOver && turn1)
             {
                 currBet += currBet;
                 btnHit_Click(sender, e);
