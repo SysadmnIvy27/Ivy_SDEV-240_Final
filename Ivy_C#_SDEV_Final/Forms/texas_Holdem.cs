@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using Ivy_C__SDEV_Final.Classes;
+using Ivy_C__SDEV_Final.Forms;
 
 namespace Ivy_C__SDEV_Final
 {
@@ -19,11 +20,11 @@ namespace Ivy_C__SDEV_Final
         private Label lblCommunityCards;
         private Label lblHandResult;
         private Label lblGameStatus;
-
-        // Universal chip display
         private Label lblUniversalChips;
+        private Label lblBetAmount;
 
-        // Buttons
+        private TextBox txtBetAmount;
+
         private Button btnStartGame;
         private Button btnDealFlop;
         private Button btnDealTurn;
@@ -31,13 +32,16 @@ namespace Ivy_C__SDEV_Final
         private Button btnNextHand;
         private Button btnExitGame;
 
-        // Timer for refreshing the chip display
         private Timer chipRefreshTimer;
 
         private int gameStage = 0;
+        private int currentBet = 0;
+        public frmMainMenu MenuForm = null;
 
-        public texas_Holdem()
+        public texas_Holdem(frmMainMenu form)
         {
+            MenuForm = form;
+
             deck = new GenerateCards();
 
             playerCards = new List<Tuple<int, string>>();
@@ -49,7 +53,7 @@ namespace Ivy_C__SDEV_Final
         private void InitializeGame()
         {
             Text = "Texas Hold'em";
-            Size = new Size(850, 600);
+            Size = new Size(850, 620);
             StartPosition = FormStartPosition.CenterScreen;
             BackColor = Color.DarkGreen;
 
@@ -62,18 +66,36 @@ namespace Ivy_C__SDEV_Final
                 Size = new Size(350, 50)
             };
 
-            // Create the top controls
             CreateTopBarControls();
 
-            lblPlayerCards = CreateLabel(70, 150);
-            lblCommunityCards = CreateLabel(70, 250);
-            lblHandResult = CreateLabel(70, 350);
-            lblGameStatus = CreateLabel(70, 410);
+            // Bet amount controls
+            lblBetAmount = new Label()
+            {
+                Text = "Enter Your Bet:",
+                Location = new Point(70, 115),
+                Size = new Size(150, 35),
+                Font = new Font("Arial", 13, FontStyle.Bold),
+                ForeColor = Color.White
+            };
+
+            txtBetAmount = new TextBox()
+            {
+                Name = "txtBetAmount",
+                Location = new Point(220, 115),
+                Size = new Size(120, 30),
+                Font = new Font("Arial", 13),
+                Text = "10"
+            };
+
+            lblPlayerCards = CreateLabel(70, 165);
+            lblCommunityCards = CreateLabel(70, 255);
+            lblHandResult = CreateLabel(70, 345);
+            lblGameStatus = CreateLabel(70, 405);
 
             lblPlayerCards.Text = "Your Cards:";
             lblCommunityCards.Text = "Community Cards:";
             lblHandResult.Text = "Your Hand:";
-            lblGameStatus.Text = "Click Start Game to begin.";
+            lblGameStatus.Text = "Enter a bet and click Start Game.";
 
             btnStartGame = CreateButton("Start Game", 40);
             btnDealFlop = CreateButton("Deal Flop", 195);
@@ -90,6 +112,8 @@ namespace Ivy_C__SDEV_Final
             Controls.AddRange(new Control[]
             {
                 lblTitle,
+                lblBetAmount,
+                txtBetAmount,
                 lblPlayerCards,
                 lblCommunityCards,
                 lblHandResult,
@@ -103,17 +127,15 @@ namespace Ivy_C__SDEV_Final
 
             UpdateButtons();
 
-            // Stop the timer when the form closes
             FormClosed += texas_Holdem_FormClosed;
         }
 
         private void CreateTopBarControls()
         {
-            // Exit Game button
             btnExitGame = new Button()
             {
                 Name = "btnExitGame",
-                Text = "Exit Game",
+                Text = "Main Menu",
                 Location = new Point(20, 15),
                 Size = new Size(120, 35),
                 Font = new Font("Arial", 10, FontStyle.Bold)
@@ -121,7 +143,6 @@ namespace Ivy_C__SDEV_Final
 
             btnExitGame.Click += btnExitGame_Click;
 
-            // Universal chip display
             lblUniversalChips = new Label()
             {
                 Name = "lblUniversalChips",
@@ -137,7 +158,6 @@ namespace Ivy_C__SDEV_Final
             Controls.Add(btnExitGame);
             Controls.Add(lblUniversalChips);
 
-            // Refresh the chip display automatically
             chipRefreshTimer = new Timer();
             chipRefreshTimer.Interval = 500;
             chipRefreshTimer.Tick += chipRefreshTimer_Tick;
@@ -157,7 +177,7 @@ namespace Ivy_C__SDEV_Final
         private void btnExitGame_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
-                "Are you sure you want to exit Texas Hold'em?",
+                "Are you sure you want to return to the main menu?",
                 "Exit Game",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
@@ -165,7 +185,7 @@ namespace Ivy_C__SDEV_Final
             if (result == DialogResult.Yes)
             {
                 chipRefreshTimer.Stop();
-                Close();
+                this.Close();
             }
         }
 
@@ -176,6 +196,7 @@ namespace Ivy_C__SDEV_Final
                 chipRefreshTimer.Stop();
                 chipRefreshTimer.Dispose();
             }
+            MenuForm.Show();
         }
 
         private Label CreateLabel(int x, int y)
@@ -202,15 +223,54 @@ namespace Ivy_C__SDEV_Final
 
         private void UpdateButtons()
         {
-            btnStartGame.Enabled = gameStage == 0;
+            btnStartGame.Enabled =
+                gameStage == 0 && Program.chips > 0;
+
             btnDealFlop.Enabled = gameStage == 1;
             btnDealTurn.Enabled = gameStage == 2;
             btnDealRiver.Enabled = gameStage == 3;
             btnNextHand.Enabled = gameStage == 4;
+
+            txtBetAmount.Enabled = gameStage == 0;
         }
 
+        // START GAME AND DEDUCT BET
         private void btnStartGame_Click(object sender, EventArgs e)
         {
+            int bet;
+
+            if (!int.TryParse(txtBetAmount.Text, out bet))
+            {
+                MessageBox.Show("Please enter a valid chip amount.");
+                return;
+            }
+
+            if (bet <= 0)
+            {
+                MessageBox.Show("Your bet must be greater than zero.");
+                return;
+            }
+
+            if (bet > Program.chips)
+            {
+                MessageBox.Show("You do not have enough chips for that bet.");
+                return;
+            }
+
+            if (Program.chips <= 0)
+            {
+                MessageBox.Show("You are out of chips!");
+                return;
+            }
+
+            // Save the bet
+            currentBet = bet;
+
+            // Deduct the bet from the universal chip balance
+            Program.chips -= currentBet;
+
+            RefreshChipDisplay();
+
             deck.ResetDeck();
 
             playerCards.Clear();
@@ -224,18 +284,22 @@ namespace Ivy_C__SDEV_Final
             UpdateDisplay();
 
             lblHandResult.Text = "Your Hand:";
-            lblGameStatus.Text = "Deal the flop.";
+            lblGameStatus.Text =
+                "You bet " + currentBet + " chips. Deal the flop.";
 
-            RefreshChipDisplay();
             UpdateButtons();
         }
 
+        // DEAL FLOP
         private void btnDealFlop_Click(object sender, EventArgs e)
         {
-            if (gameStage != 1) return;
+            if (gameStage != 1)
+                return;
 
             for (int i = 0; i < 3; i++)
+            {
                 communityCards.Add(deck.GenerateCard());
+            }
 
             gameStage = 2;
 
@@ -246,9 +310,11 @@ namespace Ivy_C__SDEV_Final
             UpdateButtons();
         }
 
+        // DEAL TURN
         private void btnDealTurn_Click(object sender, EventArgs e)
         {
-            if (gameStage != 2) return;
+            if (gameStage != 2)
+                return;
 
             communityCards.Add(deck.GenerateCard());
 
@@ -261,9 +327,11 @@ namespace Ivy_C__SDEV_Final
             UpdateButtons();
         }
 
+        // DEAL RIVER AND EVALUATE HAND
         private void btnDealRiver_Click(object sender, EventArgs e)
         {
-            if (gameStage != 3) return;
+            if (gameStage != 3)
+                return;
 
             communityCards.Add(deck.GenerateCard());
 
@@ -273,26 +341,46 @@ namespace Ivy_C__SDEV_Final
 
             EvaluateHand();
 
-            lblGameStatus.Text = "Round complete!";
-
             UpdateButtons();
         }
 
+        // NEXT HAND
         private void btnNextHand_Click(object sender, EventArgs e)
         {
             playerCards.Clear();
             communityCards.Clear();
+
+            currentBet = 0;
 
             gameStage = 0;
 
             lblPlayerCards.Text = "Your Cards:";
             lblCommunityCards.Text = "Community Cards:";
             lblHandResult.Text = "Your Hand:";
-            lblGameStatus.Text = "Click Start Game to begin.";
+
+            if (Program.chips <= 0)
+            {
+                lblGameStatus.Text =
+                    "You are out of chips! You cannot start another hand.";
+
+                MessageBox.Show(
+                    "You have run out of chips!",
+                    "Game Over",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            else
+            {
+                lblGameStatus.Text =
+                    "Enter your next bet and click Start Game.";
+            }
+
+            RefreshChipDisplay();
 
             UpdateButtons();
         }
 
+        // UPDATE CARD DISPLAY
         private void UpdateDisplay()
         {
             lblPlayerCards.Text = "Your Cards: " +
@@ -304,32 +392,111 @@ namespace Ivy_C__SDEV_Final
                 communityCards.Select(card => card.Item2));
         }
 
+        // EVALUATE FINAL HAND
         private void EvaluateHand()
         {
             List<Tuple<int, string>> allCards =
                 playerCards.Concat(communityCards).ToList();
 
-            lblHandResult.Text =
-                "Your Hand: " + GetBestHand(allCards);
+            string handName;
+
+            int handScore = GetBestHand(allCards, out handName);
+
+            lblHandResult.Text = "Your Hand: " + handName;
+
+            int multiplier = GetPayoutMultiplier(handScore);
+
+            long winnings = (long)currentBet * multiplier;
+
+            long newBalance = (long)Program.chips + winnings;
+
+            Program.chips = (int)Math.Min(
+                int.MaxValue, newBalance);
+
+            RefreshChipDisplay();
+
+            // Display round results
+            if (multiplier == 0)
+            {
+                lblGameStatus.Text =
+                    "You lost your bet of " + currentBet + " chips!";
+            }
+            else
+            {
+                lblGameStatus.Text =
+                    "You won " + winnings +
+                    " chips! Your payout was " +
+                    multiplier + "x your bet.";
+            }
+
+            // Show net change
+            long netChange = winnings - currentBet;
+
+            if (netChange > 0)
+            {
+                lblGameStatus.Text +=
+                    " Net profit: +" + netChange + " chips.";
+            }
+            else if (netChange < 0)
+            {
+                lblGameStatus.Text +=
+                    " Net loss: " + Math.Abs(netChange) + " chips.";
+            }
+            else
+            {
+                lblGameStatus.Text += " You broke even.";
+            }
+
+            if (Program.chips <= 0)
+            {
+                lblGameStatus.Text += " You are out of chips!";
+            }
         }
 
-        private string GetBestHand(
-            List<Tuple<int, string>> cards)
+        // PAYOUT MULTIPLIERS
+        private int GetPayoutMultiplier(int handScore)
+        {
+            switch (handScore)
+            {
+                case 10: return 50; // Royal Flush
+                case 9: return 20; // Straight Flush
+                case 8: return 12; // Four of a Kind
+                case 7: return 8;  // Full House
+                case 6: return 6;  // Flush
+                case 5: return 3;  // Straight
+                case 4: return 2;  // Three of a Kind
+                case 3: return 1;  // Two Pair
+                case 2: return 1/2;  // One Pair
+                default: return 0;  // High Card
+            }
+        }
+
+        // FIND BEST FIVE-CARD HAND
+        private int GetBestHand(
+            List<Tuple<int, string>> cards,
+            out string bestHand)
         {
             int bestScore = -1;
-            string bestHand = "High Card!";
+            bestHand = "High Card!";
 
             for (int a = 0; a < cards.Count - 4; a++)
+            {
                 for (int b = a + 1; b < cards.Count - 3; b++)
+                {
                     for (int c = b + 1; c < cards.Count - 2; c++)
+                    {
                         for (int d = c + 1; d < cards.Count - 1; d++)
+                        {
                             for (int e = d + 1; e < cards.Count; e++)
                             {
                                 List<Tuple<int, string>> hand =
                                     new List<Tuple<int, string>>()
                                     {
-                                        cards[a], cards[b], cards[c],
-                                        cards[d], cards[e]
+                                        cards[a],
+                                        cards[b],
+                                        cards[c],
+                                        cards[d],
+                                        cards[e]
                                     };
 
                                 int score = GetHandScore(
@@ -341,10 +508,15 @@ namespace Ivy_C__SDEV_Final
                                     bestHand = name;
                                 }
                             }
+                        }
+                    }
+                }
+            }
 
-            return bestHand;
+            return bestScore;
         }
 
+        // CALCULATE FIVE-CARD HAND RANK
         private int GetHandScore(
             List<Tuple<int, string>> hand,
             out string name)
@@ -378,11 +550,14 @@ namespace Ivy_C__SDEV_Final
             if (unique.Count == 5)
             {
                 if (unique[0] - unique[4] == 4)
+                {
                     straightHigh = unique[0];
-
+                }
                 else if (unique.SequenceEqual(
                     new List<int> { 14, 5, 4, 3, 2 }))
+                {
                     straightHigh = 5;
+                }
             }
 
             if (flush && straightHigh == 14)
@@ -443,6 +618,18 @@ namespace Ivy_C__SDEV_Final
 
             name = "High Card!";
             return 1;
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // texas_Holdem
+            // 
+            this.ClientSize = new System.Drawing.Size(284, 261);
+            this.Name = "texas_Holdem";
+            this.ResumeLayout(false);
+
         }
     }
 }

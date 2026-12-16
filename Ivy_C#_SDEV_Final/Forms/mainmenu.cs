@@ -71,8 +71,8 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void btnTexasHoldEm_Click(object sender, EventArgs e)
         {
-            texas_Holdem Texas = new texas_Holdem(/*this*/);
-            //this.Hide();
+            texas_Holdem Texas = new texas_Holdem(this);
+            this.Hide();
             Texas.Show();
         }
 
