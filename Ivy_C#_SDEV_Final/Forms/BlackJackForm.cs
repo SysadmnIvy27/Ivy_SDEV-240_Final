@@ -16,16 +16,16 @@ namespace Ivy_C__SDEV_Final.Forms
     public partial class BlackJackForm : Form
     {
         public GenerateCards CardGen = new GenerateCards();
-        public Form MenuForm = null;
         public int playerScore = 0;
         public int dealerScore = 0;
         public bool gameOver = true;
         public int currBet = 0;
         public int chipsAmt = Program.chips;
+        public frmMainMenu MenuForm = null;
         
         public string user = Program.username;
 
-        public BlackJackForm(Form form)
+        public BlackJackForm(frmMainMenu form)
         {
             InitializeComponent();
             MenuForm = form;
@@ -37,6 +37,13 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void BlackJackForm_FormClosed(object sender, FormClosedEventArgs e)
         {
+            DatabaseActions databaseActions = new DatabaseActions();
+            if (Program.online)
+            {
+                databaseActions.Set_User_Chips(chipsAmt);
+            }
+            Program.chips = (chipsAmt);
+            MenuForm.RefreshValues();
             MenuForm.Show();
         }
 
