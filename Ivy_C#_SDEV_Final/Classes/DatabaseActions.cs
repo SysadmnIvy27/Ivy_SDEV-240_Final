@@ -308,9 +308,9 @@ namespace Ivy_C__SDEV_Final.Classes
                 return "ERROR";
             }
         }
-        public string Set_User_Milestone_Value(int chips)
+        public string Set_User_Milestone_Value(int chips_rounded, int m_num)
         {
-            int chips_rounded = Convert.ToInt32(((Math.Round((chips * 1.7) / 10)) - (Math.Round((chips * 1.7) / 10)) % 5) * 10);
+            
             MySqlConnection connection = new MySqlConnection(builder.ConnectionString);
             try
             {
@@ -321,7 +321,8 @@ namespace Ivy_C__SDEV_Final.Classes
                     Debug.WriteLine("Connection Successful");
 
                     var command = connection.CreateCommand();
-                    command.CommandText = @"UPDATE Users SET Milestone_Number = Milestone_Number + 1, Milestone_Value = @v WHERE Username = @u;";
+                    command.CommandText = @"UPDATE Users SET Milestone_Number = @n, Milestone_Value = @v WHERE Username = @u;";
+                    command.Parameters.AddWithValue("@n", m_num);
                     command.Parameters.AddWithValue("@v", chips_rounded);
                     command.Parameters.AddWithValue("@u", Program.username);
 

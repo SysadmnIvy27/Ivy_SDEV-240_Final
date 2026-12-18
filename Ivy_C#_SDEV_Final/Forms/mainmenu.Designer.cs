@@ -37,15 +37,15 @@
             this.tctrlMenu = new System.Windows.Forms.TabControl();
             this.tpgGames = new System.Windows.Forms.TabPage();
             this.tpgMilestones = new System.Windows.Forms.TabPage();
+            this.lblMilestoneNum = new System.Windows.Forms.Label();
+            this.lblMilestoneProgress = new System.Windows.Forms.Label();
+            this.prgMilestone = new System.Windows.Forms.ProgressBar();
             this.tpgUserInfo = new System.Windows.Forms.TabPage();
             this.btnBlackjack = new System.Windows.Forms.Button();
             this.btnGachaCards = new System.Windows.Forms.Button();
             this.btnRoulette = new System.Windows.Forms.Button();
             this.btnSlots = new System.Windows.Forms.Button();
             this.btnTexasHoldEm = new System.Windows.Forms.Button();
-            this.prgMilestone = new System.Windows.Forms.ProgressBar();
-            this.lblMilestoneProgress = new System.Windows.Forms.Label();
-            this.lblMilestoneNum = new System.Windows.Forms.Label();
             this.tctrlMenu.SuspendLayout();
             this.tpgMilestones.SuspendLayout();
             this.SuspendLayout();
@@ -140,6 +140,33 @@
             this.tpgMilestones.Text = "Milestones";
             this.tpgMilestones.UseVisualStyleBackColor = true;
             // 
+            // lblMilestoneNum
+            // 
+            this.lblMilestoneNum.AutoSize = true;
+            this.lblMilestoneNum.Location = new System.Drawing.Point(26, 251);
+            this.lblMilestoneNum.Name = "lblMilestoneNum";
+            this.lblMilestoneNum.Size = new System.Drawing.Size(104, 13);
+            this.lblMilestoneNum.TabIndex = 2;
+            this.lblMilestoneNum.Text = "Milestone Number: 1";
+            // 
+            // lblMilestoneProgress
+            // 
+            this.lblMilestoneProgress.AutoSize = true;
+            this.lblMilestoneProgress.Location = new System.Drawing.Point(23, 279);
+            this.lblMilestoneProgress.Name = "lblMilestoneProgress";
+            this.lblMilestoneProgress.Size = new System.Drawing.Size(36, 13);
+            this.lblMilestoneProgress.TabIndex = 1;
+            this.lblMilestoneProgress.Text = "0/170";
+            // 
+            // prgMilestone
+            // 
+            this.prgMilestone.Location = new System.Drawing.Point(26, 221);
+            this.prgMilestone.Name = "prgMilestone";
+            this.prgMilestone.Size = new System.Drawing.Size(505, 23);
+            this.prgMilestone.Step = 1;
+            this.prgMilestone.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.prgMilestone.TabIndex = 0;
+            // 
             // tpgUserInfo
             // 
             this.tpgUserInfo.Location = new System.Drawing.Point(4, 22);
@@ -199,31 +226,6 @@
             this.btnTexasHoldEm.Text = "Texas Hold Em\'";
             this.btnTexasHoldEm.UseVisualStyleBackColor = true;
             this.btnTexasHoldEm.Click += new System.EventHandler(this.btnTexasHoldEm_Click);
-            // 
-            // prgMilestone
-            // 
-            this.prgMilestone.Location = new System.Drawing.Point(26, 221);
-            this.prgMilestone.Name = "prgMilestone";
-            this.prgMilestone.Size = new System.Drawing.Size(505, 23);
-            this.prgMilestone.TabIndex = 0;
-            // 
-            // lblMilestoneProgress
-            // 
-            this.lblMilestoneProgress.AutoSize = true;
-            this.lblMilestoneProgress.Location = new System.Drawing.Point(23, 279);
-            this.lblMilestoneProgress.Name = "lblMilestoneProgress";
-            this.lblMilestoneProgress.Size = new System.Drawing.Size(24, 13);
-            this.lblMilestoneProgress.TabIndex = 1;
-            this.lblMilestoneProgress.Text = "0/0";
-            // 
-            // lblMilestoneNum
-            // 
-            this.lblMilestoneNum.AutoSize = true;
-            this.lblMilestoneNum.Location = new System.Drawing.Point(26, 251);
-            this.lblMilestoneNum.Name = "lblMilestoneNum";
-            this.lblMilestoneNum.Size = new System.Drawing.Size(13, 13);
-            this.lblMilestoneNum.TabIndex = 2;
-            this.lblMilestoneNum.Text = "1";
             // 
             // frmMainMenu
             // 

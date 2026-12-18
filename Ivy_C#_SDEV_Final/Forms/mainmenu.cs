@@ -3,14 +3,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Text.Json;
-using System.Diagnostics;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Ivy_C__SDEV_Final.Forms
 {
@@ -82,34 +83,48 @@ namespace Ivy_C__SDEV_Final.Forms
         {
             btnLogin.Enabled = true;
             RefreshValues();
-            UpdateMilestone();
         }
 
         public void RefreshValues()
         {
             lblChips.Text = Convert.ToString(Program.chips);
             lblUsername.Text = Convert.ToString(Program.username);
+            UpdateMilestone();
 
         }
         private void UpdateMilestone()
         {
             if (Program.online)
             {
+                tctrlMenu.Controls[1].Enabled = true;
                 DatabaseActions DBA = new DatabaseActions();
                 DBA.Get_User_Data(Program.username);
                 int m_num = Convert.ToInt32(DBA.data["m_num"]);
                 int m_val = Convert.ToInt32(DBA.data["m_val"]);
-                while (m_val < Program.chips)
+                int chips = Program.chips;
+                int chips_rounded = m_val;
+                if (m_val <= chips)
                 {
-                    DBA.Set_User_Milestone_Value(m_val);
-                    m_val = Convert.ToInt32(DBA.data["m_val"]);
+                    while (chips_rounded <= chips)
+                    {
+                        m_num = m_num + 1;
+                        chips_rounded = Convert.ToInt32(((Math.Round((chips_rounded * 1.7) / 10)) - (Math.Round((chips_rounded * 1.7) / 10)) % 5) * 10);
+                    }
+                    DBA.Set_User_Milestone_Value(chips_rounded, m_num);
                 }
-                m_num = Convert.ToInt32(DBA.data["m_num"]);
-                m_val = Convert.ToInt32(DBA.data["m_val"]);
-                prgMilestone.Value = (Program.chips / m_val) * 100;
-                lblMilestoneProgress.Text = ($"{Convert.ToString(Program.chips)}/{Convert.ToString(m_val)}");
-                lblMilestoneNum.Text = ($"Milestone Number {Convert.ToString(m_num)}");
+                double yo = ((double)Program.chips / Convert.ToInt32(chips_rounded)) * 100;
+                prgMilestone.Value = Convert.ToInt32(yo);
+                lblMilestoneProgress.Text = ($"{Convert.ToString(Program.chips)}/{chips_rounded}");
+                lblMilestoneNum.Text = ($"Milestone Number {m_num}");
             }
+            else
+            {
+                tctrlMenu.Controls[1].Enabled = false;
+                prgMilestone.Value = 0;
+                lblMilestoneProgress.Text = "0/170";
+                lblMilestoneNum.Text = "Milestone Number 1";
+            }
+
             
         }
         private void btnLogin_Click(object sender, EventArgs e)
