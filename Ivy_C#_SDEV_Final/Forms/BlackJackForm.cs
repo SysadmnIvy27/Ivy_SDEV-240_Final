@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Ivy_C__SDEV_Final.Classes;
@@ -15,97 +16,132 @@ namespace Ivy_C__SDEV_Final.Forms
     public partial class BlackJackForm : Form
     {
         public GenerateCards CardGen = new GenerateCards();
-        public Form MenuForm = null;
         public int playerScore = 0;
         public int dealerScore = 0;
-        public bool Ace = true;
-        public int aces = 0;
-        public bool gameOver = false;
+        public bool gameOver = true;
+        public bool turn1 = true;
+        public int currBet = 0;
+        public int chipsAmt = Program.chips;
+        public frmMainMenu MenuForm = null;
+        
+        public string user = Program.username;
 
-        public BlackJackForm(/*Form form*/)
+        public BlackJackForm(frmMainMenu form)
         {
             InitializeComponent();
-            //MenuForm = form;
+            MenuForm = form;
+            lblChips.Text = Convert.ToString(chipsAmt);
         }
-        private void Button1_Click(object sender, EventArgs e) => CardGen.ResetDeck(); //Back Button
+        private void Button1_Click(object sender, EventArgs e) => this.Close(); //Back Button
 
 
 
         private void BlackJackForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //MenuForm.Show();
+            DatabaseActions databaseActions = new DatabaseActions();
+            if (Program.online)
+            {
+                databaseActions.Set_User_Chips(chipsAmt);
+            }
+            Program.chips = (chipsAmt);
+            MenuForm.RefreshValues();
+            MenuForm.Show();
         }
 
         private void btnStart_Click(object sender, EventArgs e)
         {
-            playerScore = 0;
-            dealerScore = 0;
-            CardGen.ResetDeck();
-            Tuple <int, string> currCard = CardGen.GenerateCard();
-            playerScore += fixCard(currCard);
-            lblPlayer.Text = currCard.Item2;
-            currCard = CardGen.GenerateCard();
-            playerScore += fixCard(currCard);
-            lblPlayer.Text += $", {currCard.Item2}";
-            currCard = CardGen.GenerateCard();
-            dealerScore += fixCard(currCard);
-            lblDealer.Text = $"?, {currCard.Item2}";
-            gameOver = false;
+            if (txtBet.Value > chipsAmt)
+            {
+                MessageBox.Show("Invalid bet amount.\nPlease choose an amount less than or equal to your chips.");
+            }
+            else
+            {
+                gameOver = false;
+                currBet = (int)txtBet.Value;
+                chipsAmt -= currBet;
+                lblChips.Text = Convert.ToString(chipsAmt);
+                playerScore = 0;
+                dealerScore = 0;
+                turn1 = true;
+                CardGen.ResetDeck();
+                Tuple<int, string> currCard = CardGen.GenerateCard();
+                playerScore += fixCard(currCard);
+                lblPlayer.Text = currCard.Item2;
+                currCard = CardGen.GenerateCard();
+                playerScore += fixCard(currCard);
+                lblPlayer.Text += $", {currCard.Item2}";
+                currCard = CardGen.GenerateCard();
+                dealerScore += fixCard(currCard);
+                lblDealer.Text = $"?, {currCard.Item2}";
+                gameOver = false;
+            }
         }
         private void end_game()
         {
             if (playerScore <= 21)
             {
-                int win = (int)txtBet.Value * 2;
+                int win = (int)currBet * 2;
                 if (playerScore > dealerScore)
                 {
                     if (playerScore == 21)
                     {
-                        win = (int)txtBet.Value * 3;
+                        win = (int)currBet * 3;
                     }
                     lblWinnings.Text = $"You won {win} chip(s)!";
+                    chipsAmt += win;
+                    lblChips.Text = Convert.ToString(chipsAmt);
+                    this.lblChips.Left = (1280 - (lblChips.Width + 25));
                 }
                 else if (playerScore == dealerScore)
                 {
                     lblWinnings.Text = "Tie! Bet amount returned.";
+                    chipsAmt += currBet;
+                    lblChips.Text = Convert.ToString(chipsAmt);
+                    this.lblChips.Left = (1280 - (lblChips.Width + 25));
                 }
                 else 
                 {
                     if (dealerScore <= 21)
                     {
-                        lblWinnings.Text = $"You lost {txtBet.Value} chip(s)!";
+                        lblWinnings.Text = $"You lost {currBet} chip(s)!";
                     }
                     else
                     {
                         lblWinnings.Text = $"You won {win} chip(s)!";
+                        chipsAmt += win;
+                        lblChips.Text = Convert.ToString(chipsAmt);
+                        this.lblChips.Left = (1280 - (lblChips.Width + 25));
                     }
                 }
             }
             else
             {
-                lblWinnings.Text = $"You lost {txtBet.Value} chip(s)!";
+                lblWinnings.Text = $"You lost {currBet} chip(s)!";
             }
             gameOver = true;
         }
         private void stand()
         {
-            if (playerScore <= 21)
+            if (!gameOver)
             {
-                Tuple<int, string> currCard = CardGen.GenerateCard();
-                dealerScore += fixCard(currCard);
-                lblDealer.Text = lblDealer.Text.Replace("?", currCard.Item2);
-                while (dealerScore < 17)
+                if (playerScore <= 21)
                 {
-                    currCard = CardGen.GenerateCard();
+                    Tuple<int, string> currCard = CardGen.GenerateCard();
                     dealerScore += fixCard(currCard);
-                    lblDealer.Text += $", {currCard.Item2}";
+                    lblDealer.Text = lblDealer.Text.Replace("?", currCard.Item2);
+                    while (dealerScore < 17)
+                    {
+                        currCard = CardGen.GenerateCard();
+                        dealerScore += fixCard(currCard);
+                        lblDealer.Text += $", {currCard.Item2}";
+                    }
                 }
+                else
+                {
+                    dealerScore = 21;
+                }
+                end_game();
             }
-            else
-            {
-                dealerScore = 21;
-            }
-            end_game();
         }
         private void btnStand_Click(object sender, EventArgs e) => stand();
 
@@ -113,20 +149,17 @@ namespace Ivy_C__SDEV_Final.Forms
         {
             if (!gameOver)
             {
+                turn1 = false;
                 Tuple<int, string> currCard = CardGen.GenerateCard();
                 playerScore += fixCard(currCard);
                 lblPlayer.Text += $", {currCard.Item2}";
                 if (playerScore >= 21)
                 {
                     string check = lblPlayer.Text;
-                    if (check.Contains("A") && Ace)
+                    if (check.Contains("A"))
                     {
                         playerScore -= 10;
-                        aces -= 1;
-                        if (aces == 0)
-                        {
-                            Ace = false;
-                        }
+                        lblPlayer.Text = lblPlayer.Text.Replace("A", "a");
                     }
                     else
                     {
@@ -141,7 +174,6 @@ namespace Ivy_C__SDEV_Final.Forms
             {
                 if (card.Item1 == 14)
                 {
-                    aces += 1;
                     return 11;
                 }
                 else
@@ -152,6 +184,16 @@ namespace Ivy_C__SDEV_Final.Forms
             else
             {
                 return card.Item1;
+            }
+        }
+
+        private void btnDouble_Click(object sender, EventArgs e)
+        {
+            if (!gameOver && turn1)
+            {
+                currBet += currBet;
+                btnHit_Click(sender, e);
+                stand();
             }
         }
     }
