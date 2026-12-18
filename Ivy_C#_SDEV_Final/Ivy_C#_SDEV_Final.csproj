@@ -256,11 +256,16 @@
     <None Include="Resources\dealer.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\IronPackTexture.png" />
+    <None Include="Resources\BronzePackTexture.png" />
+    <None Include="Resources\CopperPackTexture.png" />
     <Content Include="Resources\gachaCard1_filler.png" />
     <Content Include="Resources\gachaCard2_filler.png" />
     <Content Include="Resources\gachaCard3_filler.png" />
     <Content Include="Resources\gachaCard4_filler.png" />
     <Content Include="Resources\gachaCard5_filler.png" />
+    <None Include="Resources\SilverPackTexture.png" />
+    <None Include="Resources\GoldPackTexture.png" />
     <None Include="Resources\lever3.png" />
   </ItemGroup>
   <ItemGroup>

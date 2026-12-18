@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
@@ -10,6 +11,15 @@ using System.Windows.Forms;
 
 namespace Ivy_C__SDEV_Final.Forms
 {
+    public enum PackTier
+    {
+        Copper,
+        Iron,
+        Bronze,
+        Silver,
+        Gold
+    }
+
     public partial class gachaCards : Form
     {
         public frmMainMenu MenuForm = null;
@@ -20,29 +30,43 @@ namespace Ivy_C__SDEV_Final.Forms
 
         public int UserChips
         {
-            get { return _userChips; }
+            get => _userChips;
             set
             {
                 _userChips = value;
-                lblUserMoney.Text = "Chips: " + _userChips;
+                lblUserMoney.Text = $"Chips: {_userChips}";
             }
         }
 
         private readonly Card[] _cards;
         private readonly Dictionary<string, int> _ownedCards;
 
+        // Weights are out of 200 (so 1 = 0.5%, 2 = 1.0%, etc.)
+        // Index matches _cards order:  [Card 1, Card 2, Card 3, Card 4, Card 5]
+        private readonly Dictionary<PackTier, int[]> _packWeights = new Dictionary<PackTier, int[]>
+        {
+            { PackTier.Copper, new[] { 90, 80, 24, 5,  1  } }, // 0.5% chance per card for Card 5
+            { PackTier.Iron,   new[] { 80, 70, 36, 10, 4  } }, // 2.0% chance per card for Card 5
+            { PackTier.Bronze, new[] { 68, 56, 50, 18, 8  } }, // 4.0% chance per card for Card 5
+            { PackTier.Silver, new[] { 56, 44, 60, 26, 14 } }, // 7.0% chance per card for Card 5
+            { PackTier.Gold,   new[] { 44, 30, 70, 36, 20 } }  // 10.0% chance per card for Card 5
+        };
+
         public gachaCards(frmMainMenu form)
         {
             InitializeComponent();
             MenuForm = form;
 
-            _cards = new Card[]
+            string resourcesDir = Path.Combine(AppContext.BaseDirectory, "Resources");
+
+            // Balanced card values for a 300-chip starting balance and 250-chip Copper pack
+            _cards = new[]
             {
-                new Card(1, 50, 100, Properties.Resources.gachaCard1_filler), // Common
-                new Card(2, 50, 50,  Properties.Resources.gachaCard2_filler), // Common
-                new Card(3, 30, 125, Properties.Resources.gachaCard3_filler), // Uncommon
-                new Card(4, 15, 200, Properties.Resources.gachaCard4_filler), // Rare
-                new Card(5, 5,  300, Properties.Resources.gachaCard5_filler)  // Rare
+                new Card(1, 50, 35,   Properties.Resources.gachaCard1), // Common
+                new Card(2, 50, 25,   Properties.Resources.gachaCard2), // Common
+                new Card(3, 30, 80,   Properties.Resources.gachaCard3), // Uncommon
+                new Card(4, 15, 250,  Properties.Resources.gachaCard4), // Rare
+                new Card(5, 5,  1000, Properties.Resources.gachaCard5)  // Ultra Rare
             };
 
             _ownedCards = LoadOwnedCardsJson();
@@ -53,37 +77,39 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private Dictionary<string, int> LoadOwnedCardsJson()
         {
-            Dictionary<string, int> owned = new Dictionary<string, int>();
+            var owned = new Dictionary<string, int>();
 
-            if (Program.online)
+            if (!Program.online)
             {
-                try
+                return owned;
+            }
+
+            try
+            {
+                var dba = new DatabaseActions();
+                string status = dba.Get_User_Cards();
+                if (status == "OK" && dba.data.TryGetValue("Gacha_Cards", out object rawJson))
                 {
-                    DatabaseActions dba = new DatabaseActions();
-                    string status = dba.Get_User_Cards();
-                    if (status == "OK" && dba.data.ContainsKey("Gacha_Cards") && dba.data["Gacha_Cards"] != null)
+                    string json = rawJson?.ToString();
+                    if (!string.IsNullOrWhiteSpace(json))
                     {
-                        string json = dba.data["Gacha_Cards"].ToString();
-                        if (!string.IsNullOrWhiteSpace(json))
+                        var parsed = JsonSerializer.Deserialize<Dictionary<string, int>>(json);
+                        if (parsed != null)
                         {
-                            Dictionary<string, int> parsed = JsonSerializer.Deserialize<Dictionary<string, int>>(json);
-                            if (parsed != null)
+                            foreach (var kvp in parsed)
                             {
-                                foreach (KeyValuePair<string, int> kvp in parsed)
+                                if (kvp.Value > 0)
                                 {
-                                    if (kvp.Value > 0)
-                                    {
-                                        owned[kvp.Key] = kvp.Value;
-                                    }
+                                    owned[kvp.Key] = kvp.Value;
                                 }
                             }
                         }
                     }
                 }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine("Failed to load user cards JSON: " + ex);
-                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Failed to load user cards JSON: {ex}");
             }
 
             return owned;
@@ -91,28 +117,30 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private void SaveOwnedCardsJson()
         {
-            if (Program.online)
+            if (!Program.online)
             {
-                try
-                {
-                    string json = JsonSerializer.Serialize(_ownedCards);
-                    DatabaseActions dba = new DatabaseActions();
-                    dba.Set_User_Cards(json);
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine("Failed to save user cards JSON: " + ex);
-                }
+                return;
+            }
+
+            try
+            {
+                string json = JsonSerializer.Serialize(_ownedCards);
+                var dba = new DatabaseActions();
+                dba.Set_User_Cards(json);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Failed to save user cards JSON: {ex}");
             }
         }
 
-        private void btnBuyCopper_Click(object sender, EventArgs e) { TryBuyPack(cost: 250, packSize: 5); }
-        private void btnBuyIron_Click(object sender, EventArgs e) { TryBuyPack(cost: 500, packSize: 5); }
-        private void btnBuyBronze_Click(object sender, EventArgs e) { TryBuyPack(cost: 1000, packSize: 5); }
-        private void btnBuySilver_Click(object sender, EventArgs e) { TryBuyPack(cost: 2000, packSize: 5); }
-        private void btnBuyGold_Click(object sender, EventArgs e) { TryBuyPack(cost: 4000, packSize: 5); }
+        private void btnBuyCopper_Click(object sender, EventArgs e) => TryBuyPack(PackTier.Copper, cost: 250, packSize: 5);
+        private void btnBuyIron_Click(object sender, EventArgs e) => TryBuyPack(PackTier.Iron, cost: 500, packSize: 5);
+        private void btnBuyBronze_Click(object sender, EventArgs e) => TryBuyPack(PackTier.Bronze, cost: 1000, packSize: 5);
+        private void btnBuySilver_Click(object sender, EventArgs e) => TryBuyPack(PackTier.Silver, cost: 2000, packSize: 5);
+        private void btnBuyGold_Click(object sender, EventArgs e) => TryBuyPack(PackTier.Gold, cost: 4000, packSize: 5);
 
-        private void TryBuyPack(int cost, int packSize)
+        private void TryBuyPack(PackTier tier, int cost, int packSize)
         {
             if (UserChips < cost)
             {
@@ -121,67 +149,68 @@ namespace Ivy_C__SDEV_Final.Forms
             }
 
             UserChips -= cost;
-            OpenPack(packSize);
+            OpenPack(tier, packSize);
         }
 
         private void btnViewBinder_Click(object sender, EventArgs e)
         {
-            gachaCardsBinder binderForm = new gachaCardsBinder(lblUserName.Text, UserChips, _cards, _ownedCards);
-            binderForm.Owner = this;
+            var binderForm = new gachaCardsBinder(lblUserName.Text, UserChips, _cards, _ownedCards)
+            {
+                Owner = this
+            };
+
             binderForm.Show();
-            this.Hide();
+            Hide();
         }
 
-        public void OpenPack(int packSize)
+        public void OpenPack(PackTier tier, int packSize)
         {
-            int totalWeight = _cards.Sum(c => c.CardWeight);
+            if (!_packWeights.TryGetValue(tier, out int[] weights) || weights.Length != _cards.Length)
+            {
+                return;
+            }
+
+            int totalWeight = weights.Sum();
             if (totalWeight <= 0)
             {
                 return;
             }
 
-            List<Card> pulledCards = new List<Card>(packSize);
+            var pulledCards = new List<Card>(packSize);
 
             for (int i = 0; i < packSize; i++)
             {
-                Card pulled = RollCard(totalWeight);
+                Card pulled = RollCard(weights, totalWeight);
                 pulledCards.Add(pulled);
                 UserChips += pulled.CardValue;
 
                 string key = pulled.CardId.ToString();
-                if (_ownedCards.ContainsKey(key))
-                {
-                    _ownedCards[key] = _ownedCards[key] + 1;
-                }
-                else
-                {
-                    _ownedCards[key] = 1;
-                }
+                _ownedCards[key] = _ownedCards.TryGetValue(key, out int count) ? count + 1 : 1;
             }
 
-            StringBuilder summary = new StringBuilder("You pulled the following cards:\n");
+            var summary = new StringBuilder($"You opened a {tier} Pack and pulled:\n");
 
             foreach (Card card in pulledCards)
             {
-                summary.AppendLine("Card ID: " + card.CardId + ", Value: " + card.CardValue);
+                summary.AppendLine($"Card ID: {card.CardId}, Value: {card.CardValue}");
                 ShowCardPopup(card);
             }
 
-            MessageBox.Show(summary.ToString());
             SaveOwnedCardsJson();
+            MessageBox.Show(summary.ToString());
         }
 
-        private Card RollCard(int totalWeight)
+        private Card RollCard(int[] weights, int totalWeight)
         {
             int roll = _random.Next(0, totalWeight);
             int cumulativeWeight = 0;
 
-            foreach (Card card in _cards)
+            for (int i = 0; i < _cards.Length; i++)
             {
-                cumulativeWeight += card.CardWeight;
+                cumulativeWeight += weights[i];
                 if (roll < cumulativeWeight)
                 {
-                    return card;
+                    return _cards[i];
                 }
             }
 
@@ -254,11 +283,8 @@ namespace Ivy_C__SDEV_Final.Forms
                 SaveOwnedCardsJson();
             }
             Program.chips = UserChips;
-            if (MenuForm != null)
-            {
-                MenuForm.RefreshValues();
-                MenuForm.Show();
-            }
+            MenuForm?.RefreshValues();
+            MenuForm?.Show();
         }
     }
 }

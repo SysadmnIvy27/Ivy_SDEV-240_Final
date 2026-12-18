@@ -113,7 +113,8 @@
             // 
             // picCopperPack
             // 
-            this.picCopperPack.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.picCopperPackPlaceholder1;
+            this.picCopperPack.BackColor = System.Drawing.Color.Transparent;
+            this.picCopperPack.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.CopperPackTexture;
             this.picCopperPack.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picCopperPack.ErrorImage = null;
             this.picCopperPack.Location = new System.Drawing.Point(339, 328);
@@ -124,7 +125,8 @@
             // 
             // picIronPack
             // 
-            this.picIronPack.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.picIronPackPlaceholder;
+            this.picIronPack.BackColor = System.Drawing.Color.Transparent;
+            this.picIronPack.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.IronPackTexture;
             this.picIronPack.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picIronPack.ErrorImage = null;
             this.picIronPack.Location = new System.Drawing.Point(562, 328);
@@ -135,7 +137,8 @@
             // 
             // picBronzePack
             // 
-            this.picBronzePack.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.picBronzePackPlaceholder;
+            this.picBronzePack.BackColor = System.Drawing.Color.Transparent;
+            this.picBronzePack.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.BronzePackTexture;
             this.picBronzePack.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picBronzePack.ErrorImage = null;
             this.picBronzePack.Location = new System.Drawing.Point(790, 329);
@@ -146,7 +149,8 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.picGoldPackPlaceholder;
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.GoldPackTexture;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pictureBox1.ErrorImage = null;
             this.pictureBox1.Location = new System.Drawing.Point(672, 38);
@@ -157,7 +161,8 @@
             // 
             // pictureBox2
             // 
-            this.pictureBox2.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.picSilverPackPlaceholder;
+            this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox2.BackgroundImage = global::Ivy_C__SDEV_Final.Properties.Resources.SilverPackTexture;
             this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pictureBox2.ErrorImage = null;
             this.pictureBox2.Location = new System.Drawing.Point(449, 38);

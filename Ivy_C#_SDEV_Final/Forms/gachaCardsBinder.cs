@@ -47,14 +47,14 @@ namespace Ivy_C__SDEV_Final.Forms
 
         private static gachaCards.Card[] BuildFallbackCatalog()
         {
-            return new gachaCards.Card[]
+            return new[]
             {
-                new gachaCards.Card(1, 50, 100, Properties.Resources.gachaCard1_filler),
-                new gachaCards.Card(2, 50, 50,  Properties.Resources.gachaCard2_filler),
-                new gachaCards.Card(3, 30, 125, Properties.Resources.gachaCard3_filler),
-                new gachaCards.Card(4, 15, 200, Properties.Resources.gachaCard4_filler),
-                new gachaCards.Card(5, 5,  300, Properties.Resources.gachaCard5_filler)
-            };
+        new gachaCards.Card(1, 50, 100, Properties.Resources.gachaCard1),
+        new gachaCards.Card(2, 50, 50,  Properties.Resources.gachaCard2),
+        new gachaCards.Card(3, 30, 125, Properties.Resources.gachaCard3),
+        new gachaCards.Card(4, 15, 200, Properties.Resources.gachaCard4),
+        new gachaCards.Card(5, 5,  300, Properties.Resources.gachaCard5)
+    };
         }
 
         private static Dictionary<string, int> LoadOwnedCardsFromServer()
