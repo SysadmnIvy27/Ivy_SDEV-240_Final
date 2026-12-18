@@ -27,6 +27,8 @@
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -48,8 +50,53 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.11.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.Memory, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.Memory.10.0.15\lib\net462\Microsoft.Bcl.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.10.0.15\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=10.0.0.15, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.10.0.15\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlConnector, Version=3.0.0.0, Culture=neutral, PublicKeyToken=d33d3e53aa5f8c92, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySqlConnector.3.0.0\lib\net48\MySqlConnector.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
     <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=10.0.0.15, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.10.0.15\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.11.0.1\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.11.0.1\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.11.0.1\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -61,26 +108,84 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classes\DatabaseActions.cs" />
+    <Compile Include="Classes\Card.cs" />
+    <Compile Include="Classes\GenerateCards.cs" />
+    <Compile Include="Forms\gachaCards.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\gachaCards.Designer.cs">
+      <DependentUpon>gachaCards.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\gachaCardsBinder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\gachaCardsBinder.Designer.cs">
+      <DependentUpon>gachaCardsBinder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\HandEvaluator.cs" />
+    <Compile Include="Forms\Slots.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Slots.Designer.cs">
+      <DependentUpon>Slots.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\BlackJackForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\BlackJackForm.Designer.cs">
+      <DependentUpon>BlackJackForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\texas_Holdem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\texas_Holdem.Designer.cs">
+      <DependentUpon>texas_Holdem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\login.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\login.Designer.cs">
       <DependentUpon>login.cs</DependentUpon>
     </Compile>
-    <Compile Include="page_classes%28depricated%29\examples\example_page2-2.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\roulette.cs">
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="page_classes%28depricated%29\examples\example_page2.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\roulette.Designer.cs">
+      <DependentUpon>roulette.cs</DependentUpon>
     </Compile>
-    <Compile Include="page_classes%28depricated%29\menus\main_menu.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\mainmenu.cs">
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="page_classes%28depricated%29\examples\example_page.cs">
-      <SubType>Component</SubType>
+    <Compile Include="Forms\mainmenu.Designer.cs">
+      <DependentUpon>mainmenu.cs</DependentUpon>
     </Compile>
     <Compile Include="Main\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\gachaCards.resx">
+      <DependentUpon>gachaCards.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\gachaCardsBinder.resx">
+      <DependentUpon>gachaCardsBinder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Slots.resx">
+      <DependentUpon>Slots.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\BlackJackForm.resx">
+      <DependentUpon>BlackJackForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\login.resx">
+      <DependentUpon>login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\roulette.resx">
+      <DependentUpon>roulette.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\mainmenu.resx">
+      <DependentUpon>mainmenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\texas_Holdem.resx">
+      <DependentUpon>texas_Holdem.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -89,7 +194,9 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -115,5 +222,64 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vecteezy_dark-old-wooden-table-texture-background-top-view_2923567.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\picCopperPackPlaceholder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vecteezy_stationery-school-equipment_46975844.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\vecteezy_stationery-school-equipment_469758441.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BinderPlaceholder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\picIronPackPlaceholder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\picCopperPackPlaceholder1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\picBronzePackPlaceholder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\picSilverPackPlaceholder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\picGoldPackPlaceholder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\dealer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\IronPackTexture.png" />
+    <None Include="Resources\BronzePackTexture.png" />
+    <None Include="Resources\CopperPackTexture.png" />
+    <Content Include="Resources\gachaCard1_filler.png" />
+    <Content Include="Resources\gachaCard2_filler.png" />
+    <Content Include="Resources\gachaCard3_filler.png" />
+    <Content Include="Resources\gachaCard4_filler.png" />
+    <Content Include="Resources\gachaCard5_filler.png" />
+    <None Include="Resources\SilverPackTexture.png" />
+    <None Include="Resources\GoldPackTexture.png" />
+    <None Include="Resources\lever3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BackArrow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SlotsBackground.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
 </Project>

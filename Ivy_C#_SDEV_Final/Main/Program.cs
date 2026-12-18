@@ -5,9 +5,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using page_classes;
 using System.Reflection;
 using System.Diagnostics;
+using Ivy_C__SDEV_Final.Forms;
+using Ivy_C__SDEV_Final.Classes;
 
 namespace Ivy_C__SDEV_Final
 {
@@ -18,14 +19,16 @@ namespace Ivy_C__SDEV_Final
         /// </summary>
         public static string username = "Default";
         public static int chips = 0;
-        public static int milestone = 0;
+        public static int milestone_num = 0;
+        public static int milestone_value = 0;
+        public static bool online = false;
 
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new #login form start call);
+            Application.Run(new frmMainMenu());
         }
     }
 }
