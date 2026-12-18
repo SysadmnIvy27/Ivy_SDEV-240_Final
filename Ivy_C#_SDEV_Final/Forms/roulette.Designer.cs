@@ -102,8 +102,9 @@
             this.lblChipsNumber.AutoSize = true;
             this.lblChipsNumber.Location = new System.Drawing.Point(1216, 9);
             this.lblChipsNumber.Name = "lblChipsNumber";
-            this.lblChipsNumber.Size = new System.Drawing.Size(0, 13);
+            this.lblChipsNumber.Size = new System.Drawing.Size(19, 13);
             this.lblChipsNumber.TabIndex = 1;
+            this.lblChipsNumber.Text = "50";
             // 
             // lblBetAmountDNU
             // 
@@ -130,6 +131,7 @@
             this.btnMainMenu.TabIndex = 4;
             this.btnMainMenu.Text = "Main Menu";
             this.btnMainMenu.UseVisualStyleBackColor = true;
+            this.btnMainMenu.Click += new System.EventHandler(this.btnMainMenu_Click);
             // 
             // btnStart
             // 
@@ -137,8 +139,9 @@
             this.btnStart.Name = "btnStart";
             this.btnStart.Size = new System.Drawing.Size(105, 21);
             this.btnStart.TabIndex = 5;
-            this.btnStart.Text = "Start";
+            this.btnStart.Text = "Spin";
             this.btnStart.UseVisualStyleBackColor = true;
+            this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
             // 
             // pictWheel
             // 
@@ -173,7 +176,7 @@
             // 
             // btn2
             // 
-            this.btn2.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn2.BackColor = System.Drawing.Color.Black;
             this.btn2.ForeColor = System.Drawing.SystemColors.Control;
             this.btn2.Location = new System.Drawing.Point(460, 352);
             this.btn2.Name = "btn2";
@@ -184,7 +187,7 @@
             // 
             // btn4
             // 
-            this.btn4.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn4.BackColor = System.Drawing.Color.Black;
             this.btn4.ForeColor = System.Drawing.SystemColors.Control;
             this.btn4.Location = new System.Drawing.Point(592, 352);
             this.btn4.Name = "btn4";
@@ -217,7 +220,7 @@
             // 
             // btn13
             // 
-            this.btn13.BackColor = System.Drawing.Color.Red;
+            this.btn13.BackColor = System.Drawing.Color.Black;
             this.btn13.ForeColor = System.Drawing.SystemColors.Control;
             this.btn13.Location = new System.Drawing.Point(400, 436);
             this.btn13.Name = "btn13";
@@ -228,7 +231,7 @@
             // 
             // btn8
             // 
-            this.btn8.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn8.BackColor = System.Drawing.Color.Black;
             this.btn8.ForeColor = System.Drawing.SystemColors.Control;
             this.btn8.Location = new System.Drawing.Point(460, 394);
             this.btn8.Name = "btn8";
@@ -250,7 +253,7 @@
             // 
             // btn14
             // 
-            this.btn14.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn14.BackColor = System.Drawing.Color.Red;
             this.btn14.ForeColor = System.Drawing.SystemColors.Control;
             this.btn14.Location = new System.Drawing.Point(460, 436);
             this.btn14.Name = "btn14";
@@ -261,7 +264,7 @@
             // 
             // btn20
             // 
-            this.btn20.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn20.BackColor = System.Drawing.Color.Black;
             this.btn20.ForeColor = System.Drawing.SystemColors.Control;
             this.btn20.Location = new System.Drawing.Point(460, 474);
             this.btn20.Name = "btn20";
@@ -283,7 +286,7 @@
             // 
             // btn10
             // 
-            this.btn10.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn10.BackColor = System.Drawing.Color.Black;
             this.btn10.ForeColor = System.Drawing.SystemColors.Control;
             this.btn10.Location = new System.Drawing.Point(592, 394);
             this.btn10.Name = "btn10";
@@ -294,7 +297,7 @@
             // 
             // btn15
             // 
-            this.btn15.BackColor = System.Drawing.Color.Red;
+            this.btn15.BackColor = System.Drawing.Color.Black;
             this.btn15.ForeColor = System.Drawing.SystemColors.Control;
             this.btn15.Location = new System.Drawing.Point(524, 436);
             this.btn15.Name = "btn15";
@@ -316,7 +319,7 @@
             // 
             // btn16
             // 
-            this.btn16.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn16.BackColor = System.Drawing.Color.Red;
             this.btn16.ForeColor = System.Drawing.SystemColors.Control;
             this.btn16.Location = new System.Drawing.Point(592, 436);
             this.btn16.Name = "btn16";
@@ -327,7 +330,7 @@
             // 
             // btn22
             // 
-            this.btn22.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn22.BackColor = System.Drawing.Color.Black;
             this.btn22.ForeColor = System.Drawing.SystemColors.Control;
             this.btn22.Location = new System.Drawing.Point(592, 474);
             this.btn22.Name = "btn22";
@@ -349,7 +352,7 @@
             // 
             // btn11
             // 
-            this.btn11.BackColor = System.Drawing.Color.Red;
+            this.btn11.BackColor = System.Drawing.Color.Black;
             this.btn11.ForeColor = System.Drawing.SystemColors.Control;
             this.btn11.Location = new System.Drawing.Point(658, 394);
             this.btn11.Name = "btn11";
@@ -360,7 +363,7 @@
             // 
             // btn17
             // 
-            this.btn17.BackColor = System.Drawing.Color.Red;
+            this.btn17.BackColor = System.Drawing.Color.Black;
             this.btn17.ForeColor = System.Drawing.SystemColors.Control;
             this.btn17.Location = new System.Drawing.Point(658, 436);
             this.btn17.Name = "btn17";
@@ -382,7 +385,7 @@
             // 
             // btn6
             // 
-            this.btn6.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn6.BackColor = System.Drawing.Color.Black;
             this.btn6.ForeColor = System.Drawing.SystemColors.Control;
             this.btn6.Location = new System.Drawing.Point(724, 352);
             this.btn6.Name = "btn6";
@@ -393,7 +396,7 @@
             // 
             // btn12
             // 
-            this.btn12.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn12.BackColor = System.Drawing.Color.Red;
             this.btn12.ForeColor = System.Drawing.SystemColors.Control;
             this.btn12.Location = new System.Drawing.Point(724, 394);
             this.btn12.Name = "btn12";
@@ -404,7 +407,7 @@
             // 
             // btn24
             // 
-            this.btn24.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn24.BackColor = System.Drawing.Color.Black;
             this.btn24.ForeColor = System.Drawing.SystemColors.Control;
             this.btn24.Location = new System.Drawing.Point(724, 474);
             this.btn24.Name = "btn24";
@@ -415,7 +418,7 @@
             // 
             // btn18
             // 
-            this.btn18.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn18.BackColor = System.Drawing.Color.Red;
             this.btn18.ForeColor = System.Drawing.SystemColors.Control;
             this.btn18.Location = new System.Drawing.Point(724, 436);
             this.btn18.Name = "btn18";
@@ -437,7 +440,7 @@
             // 
             // btn26
             // 
-            this.btn26.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn26.BackColor = System.Drawing.Color.Black;
             this.btn26.ForeColor = System.Drawing.SystemColors.Control;
             this.btn26.Location = new System.Drawing.Point(460, 514);
             this.btn26.Name = "btn26";
@@ -459,7 +462,7 @@
             // 
             // btn28
             // 
-            this.btn28.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn28.BackColor = System.Drawing.Color.Black;
             this.btn28.ForeColor = System.Drawing.SystemColors.Control;
             this.btn28.Location = new System.Drawing.Point(592, 516);
             this.btn28.Name = "btn28";
@@ -470,7 +473,7 @@
             // 
             // btn29
             // 
-            this.btn29.BackColor = System.Drawing.Color.Red;
+            this.btn29.BackColor = System.Drawing.Color.Black;
             this.btn29.ForeColor = System.Drawing.SystemColors.Control;
             this.btn29.Location = new System.Drawing.Point(658, 514);
             this.btn29.Name = "btn29";
@@ -481,7 +484,7 @@
             // 
             // btn30
             // 
-            this.btn30.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn30.BackColor = System.Drawing.Color.Red;
             this.btn30.ForeColor = System.Drawing.SystemColors.Control;
             this.btn30.Location = new System.Drawing.Point(724, 516);
             this.btn30.Name = "btn30";
@@ -493,7 +496,7 @@
             // btn0
             // 
             this.btn0.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn0.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn0.ForeColor = System.Drawing.Color.White;
             this.btn0.Location = new System.Drawing.Point(790, 352);
             this.btn0.Name = "btn0";
             this.btn0.Size = new System.Drawing.Size(60, 36);
@@ -504,7 +507,7 @@
             // btn00
             // 
             this.btn00.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn00.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn00.ForeColor = System.Drawing.Color.White;
             this.btn00.Location = new System.Drawing.Point(790, 394);
             this.btn00.Name = "btn00";
             this.btn00.Size = new System.Drawing.Size(60, 36);
@@ -514,7 +517,7 @@
             // 
             // btn31
             // 
-            this.btn31.BackColor = System.Drawing.Color.Red;
+            this.btn31.BackColor = System.Drawing.Color.Black;
             this.btn31.ForeColor = System.Drawing.SystemColors.Control;
             this.btn31.Location = new System.Drawing.Point(400, 556);
             this.btn31.Name = "btn31";
@@ -525,7 +528,7 @@
             // 
             // btn32
             // 
-            this.btn32.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn32.BackColor = System.Drawing.Color.Red;
             this.btn32.ForeColor = System.Drawing.SystemColors.Control;
             this.btn32.Location = new System.Drawing.Point(460, 556);
             this.btn32.Name = "btn32";
@@ -536,7 +539,7 @@
             // 
             // btn33
             // 
-            this.btn33.BackColor = System.Drawing.Color.Red;
+            this.btn33.BackColor = System.Drawing.Color.Black;
             this.btn33.ForeColor = System.Drawing.SystemColors.Control;
             this.btn33.Location = new System.Drawing.Point(526, 556);
             this.btn33.Name = "btn33";
@@ -547,7 +550,7 @@
             // 
             // btn34
             // 
-            this.btn34.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn34.BackColor = System.Drawing.Color.Red;
             this.btn34.ForeColor = System.Drawing.SystemColors.Control;
             this.btn34.Location = new System.Drawing.Point(592, 556);
             this.btn34.Name = "btn34";
@@ -558,7 +561,7 @@
             // 
             // btn35
             // 
-            this.btn35.BackColor = System.Drawing.Color.Red;
+            this.btn35.BackColor = System.Drawing.Color.Black;
             this.btn35.ForeColor = System.Drawing.SystemColors.Control;
             this.btn35.Location = new System.Drawing.Point(658, 556);
             this.btn35.Name = "btn35";
@@ -569,7 +572,7 @@
             // 
             // btn36
             // 
-            this.btn36.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btn36.BackColor = System.Drawing.Color.Red;
             this.btn36.ForeColor = System.Drawing.SystemColors.Control;
             this.btn36.Location = new System.Drawing.Point(724, 558);
             this.btn36.Name = "btn36";
@@ -580,7 +583,7 @@
             // 
             // btnBlack
             // 
-            this.btnBlack.BackColor = System.Drawing.SystemColors.Desktop;
+            this.btnBlack.BackColor = System.Drawing.Color.Black;
             this.btnBlack.ForeColor = System.Drawing.SystemColors.Control;
             this.btnBlack.Location = new System.Drawing.Point(790, 558);
             this.btnBlack.Name = "btnBlack";
@@ -603,7 +606,7 @@
             // btnEven
             // 
             this.btnEven.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnEven.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnEven.ForeColor = System.Drawing.Color.White;
             this.btnEven.Location = new System.Drawing.Point(790, 474);
             this.btnEven.Name = "btnEven";
             this.btnEven.Size = new System.Drawing.Size(60, 36);
@@ -614,7 +617,7 @@
             // btnOdd
             // 
             this.btnOdd.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnOdd.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnOdd.ForeColor = System.Drawing.Color.White;
             this.btnOdd.Location = new System.Drawing.Point(790, 436);
             this.btnOdd.Name = "btnOdd";
             this.btnOdd.Size = new System.Drawing.Size(60, 36);
@@ -625,7 +628,7 @@
             // btn1_12
             // 
             this.btn1_12.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn1_12.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn1_12.ForeColor = System.Drawing.Color.White;
             this.btn1_12.Location = new System.Drawing.Point(856, 352);
             this.btn1_12.Name = "btn1_12";
             this.btn1_12.Size = new System.Drawing.Size(60, 36);
@@ -636,7 +639,7 @@
             // btn13_24
             // 
             this.btn13_24.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn13_24.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn13_24.ForeColor = System.Drawing.Color.White;
             this.btn13_24.Location = new System.Drawing.Point(856, 394);
             this.btn13_24.Name = "btn13_24";
             this.btn13_24.Size = new System.Drawing.Size(60, 36);
@@ -647,7 +650,7 @@
             // btn25_36
             // 
             this.btn25_36.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn25_36.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn25_36.ForeColor = System.Drawing.Color.White;
             this.btn25_36.Location = new System.Drawing.Point(856, 436);
             this.btn25_36.Name = "btn25_36";
             this.btn25_36.Size = new System.Drawing.Size(60, 36);
@@ -658,7 +661,7 @@
             // btn1_18
             // 
             this.btn1_18.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn1_18.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn1_18.ForeColor = System.Drawing.Color.White;
             this.btn1_18.Location = new System.Drawing.Point(856, 474);
             this.btn1_18.Name = "btn1_18";
             this.btn1_18.Size = new System.Drawing.Size(60, 36);
@@ -669,7 +672,7 @@
             // btn19_36
             // 
             this.btn19_36.BackColor = System.Drawing.Color.LimeGreen;
-            this.btn19_36.ForeColor = System.Drawing.SystemColors.Control;
+            this.btn19_36.ForeColor = System.Drawing.Color.White;
             this.btn19_36.Location = new System.Drawing.Point(856, 516);
             this.btn19_36.Name = "btn19_36";
             this.btn19_36.Size = new System.Drawing.Size(60, 36);
@@ -738,6 +741,7 @@
             this.Controls.Add(this.lblChipsNumber);
             this.Controls.Add(this.lblChipsDNU);
             this.Name = "roulette";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.roulette_FormClosed);
             ((System.ComponentModel.ISupportInitialize)(this.pictWheel)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictBox)).EndInit();
             this.ResumeLayout(false);

@@ -35,9 +35,7 @@
             this.lblPlayer = new System.Windows.Forms.Label();
             this.btnHit = new System.Windows.Forms.Button();
             this.btnStand = new System.Windows.Forms.Button();
-            this.btnInsurance = new System.Windows.Forms.Button();
             this.btnDouble = new System.Windows.Forms.Button();
-            this.btnSplit = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.btnStart = new System.Windows.Forms.Button();
             this.lblBetAmount = new System.Windows.Forms.Label();
@@ -93,7 +91,7 @@
             // 
             // btnHit
             // 
-            this.btnHit.Location = new System.Drawing.Point(480, 545);
+            this.btnHit.Location = new System.Drawing.Point(520, 545);
             this.btnHit.Name = "btnHit";
             this.btnHit.Size = new System.Drawing.Size(76, 23);
             this.btnHit.TabIndex = 4;
@@ -103,7 +101,7 @@
             // 
             // btnStand
             // 
-            this.btnStand.Location = new System.Drawing.Point(562, 545);
+            this.btnStand.Location = new System.Drawing.Point(602, 545);
             this.btnStand.Name = "btnStand";
             this.btnStand.Size = new System.Drawing.Size(76, 23);
             this.btnStand.TabIndex = 5;
@@ -111,32 +109,15 @@
             this.btnStand.UseVisualStyleBackColor = true;
             this.btnStand.Click += new System.EventHandler(this.btnStand_Click);
             // 
-            // btnInsurance
-            // 
-            this.btnInsurance.Location = new System.Drawing.Point(602, 516);
-            this.btnInsurance.Name = "btnInsurance";
-            this.btnInsurance.Size = new System.Drawing.Size(76, 23);
-            this.btnInsurance.TabIndex = 6;
-            this.btnInsurance.Text = "Insurance";
-            this.btnInsurance.UseVisualStyleBackColor = true;
-            // 
             // btnDouble
             // 
-            this.btnDouble.Location = new System.Drawing.Point(644, 545);
+            this.btnDouble.Location = new System.Drawing.Point(684, 545);
             this.btnDouble.Name = "btnDouble";
             this.btnDouble.Size = new System.Drawing.Size(76, 23);
             this.btnDouble.TabIndex = 7;
             this.btnDouble.Text = "Double";
             this.btnDouble.UseVisualStyleBackColor = true;
-            // 
-            // btnSplit
-            // 
-            this.btnSplit.Location = new System.Drawing.Point(726, 545);
-            this.btnSplit.Name = "btnSplit";
-            this.btnSplit.Size = new System.Drawing.Size(76, 23);
-            this.btnSplit.TabIndex = 8;
-            this.btnSplit.Text = "Split";
-            this.btnSplit.UseVisualStyleBackColor = true;
+            this.btnDouble.Click += new System.EventHandler(this.btnDouble_Click);
             // 
             // btnBack
             // 
@@ -211,9 +192,7 @@
             this.Controls.Add(this.lblBetAmount);
             this.Controls.Add(this.btnStart);
             this.Controls.Add(this.btnBack);
-            this.Controls.Add(this.btnSplit);
             this.Controls.Add(this.btnDouble);
-            this.Controls.Add(this.btnInsurance);
             this.Controls.Add(this.btnStand);
             this.Controls.Add(this.btnHit);
             this.Controls.Add(this.lblPlayer);
@@ -237,9 +216,7 @@
         private System.Windows.Forms.Label lblPlayer;
         private System.Windows.Forms.Button btnHit;
         private System.Windows.Forms.Button btnStand;
-        private System.Windows.Forms.Button btnInsurance;
         private System.Windows.Forms.Button btnDouble;
-        private System.Windows.Forms.Button btnSplit;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button btnStart;
         private System.Windows.Forms.Label lblBetAmount;
